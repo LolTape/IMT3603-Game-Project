@@ -1,32 +1,148 @@
 extends CharacterBody2D
 
-@export var speed: float = 75.0
+@export var speed: float = 40.0
 @export var max_health: float = 100.0
+
+# Vision settings
+@export var fovDegrees: float = 90.0
+@export var visionLength: float = 250.0
+@export var AttackRange: float = 50.0
+@export var AttackTimer: float = 10.0
+@export var JumpHeigth: float = 15.0
+@export var aggroMultiplier: float = 1.5
+@export var recoverFlightDuration: float = 2.5
+@export var turnSpeed: float = 2.0
+@export var wobbleStrength: float = 0.15
+@export var wobbleSpeed: float = 4.0
+
+
+
+@onready var aggro_range: Area2D = $Aggro_Range
+
+
 
 # Gets health and is needed for death behaviour.
 @onready var health: HealthComponent = $HealthComponent
 
+@onready var hitBox: HitboxComponent = $HitboxComponent
+
+# Gets vision 
+@onready var vision: Node2D = $VisionComponent
+
+
 # Gets the deathsound that will be called later
 @onready var death_sound: AudioStreamPlayer2D = $DeathSound
 
+@onready var bird_static: Sprite2D = $Sprite2D
+@onready var patrolTimer: Timer = $PatrolTimer
+
+
+# movement directions
+var left = -1
+var right = 1
+
 var player: CharacterBody2D
+var facingDirection = right
+var aggroed = false
+var attacking = false
+var flightRecovery = false
+var recoveryTimer: float = 0.0
+var flight_direction: Vector2 = Vector2(facingDirection, 0)
+var wobbleTime: float = 0.0
+
+
+
+# Returns the direction of where the player is from the entity
+func _enemyDirection() -> int:
+	if (global_position.x - player.global_position.x > 0):
+		return left
+	else:
+		return right
+
+
+
+
+func _swapDirection() -> void:
+	if facingDirection == left:
+		facingDirection = right
+		bird_static.flip_h = false
+
+		
+		
+	else:
+		facingDirection = left
+		bird_static.flip_h = true
+
+func _on_patrol_timer_timeout() -> void:
+	if not aggroed and not flightRecovery:
+		_swapDirection()
 
 
 func _ready() -> void:
+	$PatrolTimer.start()
 	player = get_tree().get_first_node_in_group("player")
 	health.max_health = max_health
 	health.current_health = max_health
+	vision.fov_degrees = fovDegrees
+	vision.vision_length = visionLength
+	velocity.x = speed
 
 func _physics_process(delta: float) -> void:
 	if player == null:
 		return
+	wobbleTime += delta
+	var wobble = sin(wobbleTime * wobbleSpeed) * wobbleStrength
 
-	# Calculate the direction from the Wolf to the Player.
-	var direction := global_position.direction_to(player.global_position)
+	if (vision.in_vision(player, facingDirection) and not aggroed):
+		aggroed = true
+		flight_direction = Vector2(facingDirection, 0)
 
-	# Move directly toward the Player.
-	global_position += direction * speed * delta
+	if is_on_floor() and not flightRecovery:
+		flightRecovery = true
+		recoveryTimer = recoverFlightDuration
 
+	if flightRecovery == true:
+		recoveryTimer -= delta
+		velocity.y = -speed
+		velocity.x = 0
+		if (recoveryTimer <= 0):
+			flightRecovery = false
+
+
+	elif aggroed and not flightRecovery:
+		if  not aggro_range.get_overlapping_bodies().has(player):
+			aggroed = false
+			patrolTimer.start()
+		else:
+
+			var eD = _enemyDirection()
+			var targetDirection = global_position.direction_to(player.global_position)
+
+
+			targetDirection = targetDirection.rotated(wobble)
+
+			flight_direction = flight_direction.slerp(targetDirection, turnSpeed * delta).normalized()
+			velocity = flight_direction * speed * aggroMultiplier
+
+			if facingDirection != eD:
+				_swapDirection()
+
+
+
+	else:
+		var patrolDirection = Vector2(facingDirection, 0)
+
+		patrolDirection = patrolDirection.rotated(wobble)
+		velocity = patrolDirection * speed
+
+
+		if is_on_wall():
+			_swapDirection()
+			patrolDirection = Vector2(facingDirection, 0)
+			patrolDirection = patrolDirection.rotated(wobble)
+			velocity = patrolDirection * speed
+
+	move_and_slide()
 
 ## Stops the entity physics processing and removes the player
 ## from the scene when their health reaches zero.
@@ -35,3 +151,4 @@ func _on_died() -> void:
 	death_sound.play()
 	await death_sound.finished
 	queue_free()
+
