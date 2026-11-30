@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://b75myf3u1rhnd" path="res://hud.tscn" id="10_hve3p"]
 [ext_resource type="PackedScene" uid="uid://bgiompla5rsgo" path="res://pause_menu.tscn" id="11_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://djj8p78qjaohh" path="res://game_over_screen.tscn" id="13_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://4lxdkhkxnddk" path="res://powers/powerupPickup.tscn" id="15_7sc4i"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gkdic"]
 distance = -3.0
@@ -253,3 +254,6 @@ position = Vector2(1173, -149)
 [node name="PauseMenu" parent="." unique_id=1454848845 instance=ExtResource("11_mfdv2")]
 
 [node name="GameOverScreen" parent="." unique_id=1407017609 instance=ExtResource("13_lc2xo")]
+
+[node name="PowerupPickup" parent="." unique_id=914460344 instance=ExtResource("15_7sc4i")]
+position = Vector2(-20, -100)
