@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody2D
 
 @export var max_health: float = 100.0
@@ -41,6 +42,18 @@ extends CharacterBody2D
 
 @export var sprite : AnimatedSprite2D
 
+
+@onready var powers: Node = $PowerupComponent/Powers
+@export var test_powerup: PowerUp
+
+func equip(powerup: PowerUp) -> void:
+	var instance := powerup.powerupScene.instantiate()
+	powers.add_child(instance)
+
+func _test_powerup() -> void:
+	print("Equipping test powerup: ", test_powerup.name)
+	equip(test_powerup)
+
 var dash_cd = 0
 ## input horizontal direction
 var input_h_dir : float 
@@ -67,6 +80,8 @@ func _process(delta: float) -> void:
 	dash_cd = max(dash_cd - delta, 0.0)
 	if input_h_dir != 0:
 		sprite.flip_h = input_h_dir != 1
+	if test_powerup:
+		_test_powerup()
 
 func jump():
 	if is_on_floor():
@@ -78,7 +93,8 @@ func dash(dash_dir: Vector2) -> void:
 
 	dash_cd = dash_cooldown
 	velocity += dash_dir * dash_speed
-	state.set_state(StateComponent.State.IFRAMES, dash_i_time)
+	Signals.on_dash.emit()
+	
 	
 func gravity() -> float:
 	var base_gravity = jump_gravity if velocity.y < 0.0 else fall_gravity
