@@ -53,6 +53,8 @@ func _ready() -> void:
 	health.state = state
 	health.died.connect(_on_died)
 	hitbox1.monitoring = false
+	$HurtboxComponent.apply_knockback.connect(_knockback)
+
 
 
 
@@ -62,7 +64,9 @@ func _process(delta: float) -> void:
 		attack1()
 	if Input.is_action_just_pressed("Attack 2"):
 		attack2()
-	$HurtboxComponent.apply_knockback.connect(_knockback)
+	dash_cd = max(dash_cd - delta, 0.0)
+	if input_h_dir != 0:
+		sprite.flip_h = input_h_dir != 1
 
 func jump():
 	if is_on_floor():
@@ -108,7 +112,7 @@ func attack2() -> void:
 
 	var direction = 1.0
 
-	if $Sprite2D.flip_h:
+	if sprite.flip_h:
 		direction = -1.0
 
 	velocity.x = direction * lunge_speed
@@ -117,15 +121,6 @@ func attack2() -> void:
 
 	hitbox2.monitoring = false
 	is_attacking = false
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	dash_cd = max(dash_cd - delta, 0.0)
-	if input_h_dir != 0:
-		sprite.flip_h = input_h_dir != 1
-	if Input.is_action_just_pressed("Attack 1"):
-		attack()
 
 
 func _physics_process(delta: float):
