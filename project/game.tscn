@@ -11,9 +11,10 @@
 [ext_resource type="AudioStream" uid="uid://nwlbkxfoymv3" path="res://assets/sound/Sword_sound2.mp3" id="8_hve3p"]
 [ext_resource type="Script" uid="uid://d22up4yejjfqu" path="res://camera_2d.gd" id="7_vef74"]
 [ext_resource type="Script" uid="uid://btloy5hsb6xpi" path="res://components/state_component.gd" id="8_mfdv2"]
-[ext_resource type="PackedScene" uid="uid://c5pkupe0tq0cs" path="res://entities/enemies/Wolf.tscn" id="9_vef74"]
+[ext_resource type="PackedScene" uid="uid://ci7t6dj8htjot" path="res://entities/enemies/Wolf.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://b75myf3u1rhnd" path="res://hud.tscn" id="10_hve3p"]
 [ext_resource type="PackedScene" uid="uid://bgiompla5rsgo" path="res://pause_menu.tscn" id="11_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://djj8p78qjaohh" path="res://game_over_screen.tscn" id="13_lc2xo"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gkdic"]
 distance = -3.0
@@ -200,8 +201,8 @@ texture = ExtResource("5_hve3p")
 [node name="player" parent="." unique_id=262826605 instance=ExtResource("1_80nbo")]
 position = Vector2(32, -100)
 slide_on_ceiling = false
-max_health = 20.0
 speed = 220.0
+knockback_strength = 400.0
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1274321321]
 script = ExtResource("7_vef74")
@@ -252,3 +253,5 @@ position = Vector2(1173, -149)
 [node name="HUD" parent="." unique_id=1638831020 instance=ExtResource("10_hve3p")]
 
 [node name="PauseMenu" parent="." unique_id=1454848845 instance=ExtResource("11_mfdv2")]
+
+[node name="GameOverScreen" parent="." unique_id=1407017609 instance=ExtResource("13_lc2xo")]
