@@ -40,7 +40,6 @@ var right = 1
 
 
 var player: CharacterBody2D
-var detected = false
 var facingDirection = right
 var aggroed = false
 var attacking = false
