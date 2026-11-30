@@ -257,3 +257,4 @@ position = Vector2(1173, -149)
 
 [node name="PowerupPickup" parent="." unique_id=914460344 instance=ExtResource("15_7sc4i")]
 position = Vector2(-20, -100)
+collision_mask = 2
