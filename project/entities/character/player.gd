@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody2D
 
 @export var max_health: float = 100.0
@@ -6,9 +7,11 @@ extends CharacterBody2D
 # Gets health and is needed for death behaviour.
 @onready var health: HealthComponent = $HealthComponent
 
+# Gets state 
+@onready var state: StateComponent = $StateComponent
+
 # Gets the deathsound that will be called later
 @onready var death_sound: AudioStreamPlayer2D = $DeathSound
-
 
 # Movement variables
 @export var speed : float
@@ -22,49 +25,118 @@ extends CharacterBody2D
 @export var jump_time_to_peak : float
 @export var jump_time_to_descent : float
 
+@export var knockback_strength : float
+
 @onready var jump_velocity : float = ((2.0 * jump_height) / jump_time_to_peak) * -1.0
 @onready var jump_gravity : float = ((2.0 * jump_height) / pow(jump_time_to_peak, 2.0)) * 1.0
 @onready var fall_gravity : float = ((-2.0 * jump_height) / (jump_time_to_descent * jump_time_to_descent)) * -1.0
 
+@onready var hitbox1: HitboxComponent = $HitboxComponent1
+@onready var hitbox2: HitboxComponent = $HitboxComponent2
+@onready var attack_sound1: AudioStreamPlayer2D = $AttackSound1
+@onready var attack_sound2: AudioStreamPlayer2D = $AttackSound2
+
+@export var lunge_speed: float = 800.0
+@export var lunge_duration: float = 0.25
+
+
 @export var sprite : AnimatedSprite2D
+
+
+@onready var powers: Node = $PowerupComponent/Powers
+@export var test_powerup: PowerUp
+
+func equip(powerup: PowerUp) -> void:
+	var instance := powerup.powerupScene.instantiate()
+	powers.add_child(instance)
+
+func _test_powerup() -> void:
+	print("Equipping test powerup: ", test_powerup.name)
+	equip(test_powerup)
 
 var dash_cd = 0
 ## input horizontal direction
 var input_h_dir : float 
-
-signal dash_invincibiliy_time(i_time: float) # give i_frames in seconds
 
 ## Called when the node enters the scene tree for the first time.
 ## Connects the health component's death signal to the player's death behaviour.
 func _ready() -> void:
 	health.max_health = max_health
 	health.current_health = max_health
+	health.state = state
 	health.died.connect(_on_died)
+	hitbox1.monitoring = false
+	$HurtboxComponent.apply_knockback.connect(_knockback)
+
+
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("Attack 1"):
+		attack1()
+	if Input.is_action_just_pressed("Attack 2"):
+		attack2()
+	dash_cd = max(dash_cd - delta, 0.0)
+	if input_h_dir != 0:
+		sprite.flip_h = input_h_dir != 1
+	if test_powerup:
+		_test_powerup()
 
 func jump():
 	if is_on_floor():
 		velocity.y += jump_velocity
 
 func dash(dash_dir: Vector2) -> void: 
-	if dash_cd: # if still on cooldown, don't dash
+	if !state.can_dash() || dash_cd: # if still on cooldown, don't dash
 		return
 
 	dash_cd = dash_cooldown
 	velocity += dash_dir * dash_speed
-	dash_invincibiliy_time.emit(dash_i_time)
+	Signals.on_dash.emit()
+	
 	
 func gravity() -> float:
 	var base_gravity = jump_gravity if velocity.y < 0.0 else fall_gravity
 	if !Input.is_action_pressed("jump"): # if jump is release, fall faster
 		return 2 * base_gravity
-
 	return base_gravity
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	dash_cd = max(dash_cd - delta, 0.0)
-	if input_h_dir != 0:
-		sprite.flip_h = input_h_dir != 1
+var is_attacking: bool = false
+
+func attack1() -> void:
+	if is_attacking:
+		return
+
+	is_attacking = true
+	attack_sound1.play()
+	hitbox1.monitoring = true
+
+	await get_tree().create_timer(0.2).timeout
+
+	hitbox1.monitoring = false
+	is_attacking = false
+
+
+func attack2() -> void:
+	if is_attacking:
+		return
+
+	is_attacking = true
+	attack_sound2.play()
+	hitbox2.monitoring = true
+
+	var direction = 1.0
+
+	if sprite.flip_h:
+		direction = -1.0
+
+	velocity.x = direction * lunge_speed
+
+	await get_tree().create_timer(lunge_duration).timeout
+
+	hitbox2.monitoring = false
+	is_attacking = false
 
 
 func _physics_process(delta: float):
@@ -110,9 +182,12 @@ func update_animation():
 ## Stops the player's physics processing and removes the player
 ## from the scene when their health reaches zero.
 func _on_died() -> void:
+	state.set_state(StateComponent.State.DEAD, INT64_MAX) # dead for a LOOONNNGG time (about 500 million years)
 	set_physics_process(false)
-	death_sound.play()
-	await death_sound.finished
-	queue_free()
+	hide()
+	# Adding a timer so health bar has time to reach 0 before game over screen is shown
+	await get_tree().create_timer(0.3).timeout
+	get_tree().call_group("game_over", "show_game_over" )
 
-	
+func _knockback(strength: float, direction: Vector2) -> void:
+	velocity += strength * knockback_strength * direction.normalized()
