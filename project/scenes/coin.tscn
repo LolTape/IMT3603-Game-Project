@@ -106,7 +106,8 @@ autoplay = "default"
 frame_progress = 0.87923235
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1694235279 node_paths=PackedStringArray("sprite")]
-collision_layer = 2
+collision_layer = 51
+collision_mask = 51
 script = ExtResource("2_i64fm")
 sprite = NodePath("../AnimatedSprite2D")
 

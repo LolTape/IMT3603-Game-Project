@@ -17,7 +17,8 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_area_entered(area):
-	get_coin.emit()
-	print("a")
-	shape.set_deferred("disabled", true)
-	sprite.visible = false
+	if area is HurtboxComponent:
+		get_coin.emit()
+		print("a")
+		shape.set_deferred("disabled", true)
+		sprite.visible = false
