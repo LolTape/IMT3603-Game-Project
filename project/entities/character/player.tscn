@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://d1u8u34sb10j7"]
 
-[ext_resource type="Script" uid="uid://go64xmw3tbop" path="res://components/health_component.gd" id="1_3hqro"]
-[ext_resource type="Script" uid="uid://tuac4xi0x0d2" path="res://entities/character/player.gd" id="1_pjt0s"]
+[ext_resource type="Script" uid="uid://cmbka4lfhudhr" path="res://components/health_component.gd" id="1_3hqro"]
+[ext_resource type="Script" uid="uid://bm4aufbmomk71" path="res://entities/character/player.gd" id="1_pjt0s"]
 [ext_resource type="Texture2D" uid="uid://bgxhos7bb5tj0" path="res://assets/sprites/character.png" id="2_6i0tm"]
 [ext_resource type="Texture2D" uid="uid://c4fl88u88rwx4" path="res://assets/sprites/animation/characterAnimation/PlayerAttackBasic.png" id="2_bmyq4"]
-[ext_resource type="Script" uid="uid://ckghf7s2cwfre" path="res://components/hurtbox_component.gd" id="3_hmpou"]
+[ext_resource type="Script" uid="uid://c0xx0vavlxp6b" path="res://components/hurtbox_component.gd" id="3_hmpou"]
 [ext_resource type="Texture2D" uid="uid://cpbgj11i68utr" path="res://assets/sprites/animation/characterAnimation/playerWalking.png" id="4_5n6yr"]
 [ext_resource type="Texture2D" uid="uid://du7lhpoi8o0ws" path="res://assets/sprites/playerWithBasicSword.png" id="4_g7m1y"]
 [ext_resource type="AudioStream" uid="uid://cfsjv1kdc3cet" path="res://assets/sound/Alpha_wolf_meme.mp3" id="5_3ekpe"]
-[ext_resource type="Script" uid="uid://bebbiqbxsmp3h" path="res://components/hitbox_component.gd" id="6_rlso7"]
 [ext_resource type="Texture2D" uid="uid://b56fuqdw04nqv" path="res://assets/sprites/animation/characterAnimation/playerJumping.png" id="5_4g463"]
 [ext_resource type="Texture2D" uid="uid://bq7o4rpaf2vyi" path="res://assets/sprites/animation/characterAnimation/playerJumpingWithBasicSword.png" id="6_gcpck"]
+[ext_resource type="Script" uid="uid://d1kxh1wxetphs" path="res://components/hitbox_component.gd" id="6_rlso7"]
 [ext_resource type="Texture2D" uid="uid://cddhmxkxm8ufg" path="res://assets/sprites/animation/characterAnimation/playerWalkingBasicSword.png" id="8_0xsky"]
-[ext_resource type="Script" uid="uid://btloy5hsb6xpi" path="res://components/state_component.gd" id="12_4g463"]
-[ext_resource type="Script" uid="uid://30uqepvbd8ib" path="res://components/power_up_component.gd" id="13_0xsky"]
+[ext_resource type="Script" uid="uid://crvkyjp6v2guh" path="res://components/state_component.gd" id="12_4g463"]
+[ext_resource type="Script" uid="uid://7xnko0hcp28k" path="res://components/power_up_component.gd" id="13_0xsky"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h7vl7"]
 atlas = ExtResource("2_bmyq4")
@@ -363,7 +363,6 @@ dash_i_time = 0.5
 jump_height = 100.0
 jump_time_to_peak = 0.6
 jump_time_to_descent = 0.6
-knockback_multiplier = 400.0
 sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1922631236]
@@ -379,14 +378,12 @@ shape = SubResource("RectangleShape2D_e2o6t")
 [node name="HealthComponent" type="Node" parent="." unique_id=1440161371 node_paths=PackedStringArray("state")]
 script = ExtResource("1_3hqro")
 state = NodePath("../StateComponent")
-metadata/_custom_type_script = "uid://go64xmw3tbop"
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=284705041 node_paths=PackedStringArray("health_component")]
 collision_layer = 32
 collision_mask = 16
 script = ExtResource("3_hmpou")
 health_component = NodePath("../HealthComponent")
-metadata/_custom_type_script = "uid://ckghf7s2cwfre"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1760243906]
 position = Vector2(-1.5, 2)
@@ -397,7 +394,6 @@ stream = ExtResource("5_3ekpe")
 
 [node name="HitboxComponent1" type="Area2D" parent="." unique_id=73874295]
 script = ExtResource("6_rlso7")
-metadata/_custom_type_script = "uid://bebbiqbxsmp3h"
 
 [node name="Strike" type="CollisionShape2D" parent="HitboxComponent1" unique_id=1235503508]
 position = Vector2(18, 1)
@@ -405,19 +401,15 @@ shape = SubResource("RectangleShape2D_a27up")
 
 [node name="HitboxComponent2" type="Area2D" parent="." unique_id=641118699]
 script = ExtResource("6_rlso7")
-metadata/_custom_type_script = "uid://bebbiqbxsmp3h"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent2" unique_id=1881164744]
 position = Vector2(27, 2)
 shape = SubResource("RectangleShape2D_7njxb")
-pitch_scale = 1.6
 
 [node name="StateComponent" type="Node" parent="." unique_id=551607102]
 script = ExtResource("12_4g463")
-metadata/_custom_type_script = "uid://btloy5hsb6xpi"
 
 [node name="PowerupComponent" type="Node" parent="." unique_id=1024564090]
 script = ExtResource("13_0xsky")
-metadata/_custom_type_script = "uid://30uqepvbd8ib"
 
 [node name="Powers" type="Node" parent="PowerupComponent" unique_id=1267316007]

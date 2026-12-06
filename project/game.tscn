@@ -7,9 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://bga85syodlrt2" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 2.png" id="4_vef74"]
 [ext_resource type="Texture2D" uid="uid://eavuqjy13m7f" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 1.png" id="5_hve3p"]
 [ext_resource type="Texture2D" uid="uid://ctqng0wvj0iny" path="res://assets/tilesets/tileset_grass.png" id="7_j5wjh"]
-[ext_resource type="Script" uid="uid://d22up4yejjfqu" path="res://camera_2d.gd" id="7_vef74"]
+[ext_resource type="Script" uid="uid://u1fg6y7rkegk" path="res://camera_2d.gd" id="7_vef74"]
 [ext_resource type="AudioStream" uid="uid://nwlbkxfoymv3" path="res://assets/sound/Sword_sound2.mp3" id="8_hve3p"]
-[ext_resource type="Script" uid="uid://btloy5hsb6xpi" path="res://components/state_component.gd" id="8_mfdv2"]
+[ext_resource type="Script" uid="uid://crvkyjp6v2guh" path="res://components/state_component.gd" id="8_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://ci7t6dj8htjot" path="res://entities/enemies/Wolf.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://b75myf3u1rhnd" path="res://hud.tscn" id="10_hve3p"]
 [ext_resource type="PackedScene" uid="uid://cf6rw1eahahg1" path="res://entities/enemies/Bird.tscn" id="11_mfdv2"]
@@ -209,7 +209,6 @@ script = ExtResource("7_vef74")
 
 [node name="StateComponent2" type="Node" parent="player" unique_id=962090700]
 script = ExtResource("8_mfdv2")
-metadata/_custom_type_script = "uid://btloy5hsb6xpi"
 
 [node name="AttackSound1" type="AudioStreamPlayer2D" parent="player" unique_id=1206258651]
 
@@ -253,6 +252,7 @@ position = Vector2(1173, -149)
 
 [node name="Bird1" parent="." unique_id=1644494749 instance=ExtResource("11_mfdv2")]
 position = Vector2(44, -181)
+
 [node name="PauseMenu" parent="." unique_id=1454848845 instance=ExtResource("12_mfdv2")]
 
 [node name="GameOverScreen" parent="." unique_id=1407017609 instance=ExtResource("13_lc2xo")]
