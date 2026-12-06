@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b75myf3u1rhnd"]
 
-[ext_resource type="Script" uid="uid://c6dqr05co7880" path="res://hud.gd" id="1_37p78"]
+[ext_resource type="Script" uid="uid://cf7424ibsxmc2" path="res://hud.gd" id="1_37p78"]
 [ext_resource type="Script" uid="uid://b6fpqv4x1m3wi" path="res://scripts/coin_label.gd" id="2_8sq4i"]
 [ext_resource type="Texture2D" uid="uid://cadjqgv26a7hv" path="res://assets/sprites/items/coins/coin001.png" id="2_64ctp"]
 
