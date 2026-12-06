@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cf6rw1eahahg1" path="res://entities/enemies/Bird.tscn" id="11_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://bgiompla5rsgo" path="res://pause_menu.tscn" id="12_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://djj8p78qjaohh" path="res://game_over_screen.tscn" id="13_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://bjflk3ifhf86x" path="res://scenes/coin.tscn" id="16_80cx4"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gkdic"]
 distance = -3.0
@@ -253,6 +254,18 @@ position = Vector2(1173, -149)
 
 [node name="Bird1" parent="." unique_id=1644494749 instance=ExtResource("11_mfdv2")]
 position = Vector2(44, -181)
+
 [node name="PauseMenu" parent="." unique_id=1454848845 instance=ExtResource("12_mfdv2")]
 
 [node name="GameOverScreen" parent="." unique_id=1407017609 instance=ExtResource("13_lc2xo")]
+
+[node name="Coins" type="Node" parent="." unique_id=1804381054]
+
+[node name="Coin" parent="Coins" unique_id=2101730110 instance=ExtResource("16_80cx4")]
+position = Vector2(218, -140)
+
+[node name="Coin2" parent="Coins" unique_id=1513704807 instance=ExtResource("16_80cx4")]
+position = Vector2(80, -201)
+
+[connection signal="coin_collected" from="Coins/Coin" to="HUD" method="_on_coin_coin_collected"]
+[connection signal="coin_collected" from="Coins/Coin2" to="HUD" method="_on_coin_coin_collected"]

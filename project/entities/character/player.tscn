@@ -8,9 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://cpbgj11i68utr" path="res://assets/sprites/animation/characterAnimation/playerWalking.png" id="4_5n6yr"]
 [ext_resource type="Texture2D" uid="uid://du7lhpoi8o0ws" path="res://assets/sprites/playerWithBasicSword.png" id="4_g7m1y"]
 [ext_resource type="AudioStream" uid="uid://cfsjv1kdc3cet" path="res://assets/sound/Alpha_wolf_meme.mp3" id="5_3ekpe"]
-[ext_resource type="Script" uid="uid://bebbiqbxsmp3h" path="res://components/hitbox_component.gd" id="6_rlso7"]
 [ext_resource type="Texture2D" uid="uid://b56fuqdw04nqv" path="res://assets/sprites/animation/characterAnimation/playerJumping.png" id="5_4g463"]
 [ext_resource type="Texture2D" uid="uid://bq7o4rpaf2vyi" path="res://assets/sprites/animation/characterAnimation/playerJumpingWithBasicSword.png" id="6_gcpck"]
+[ext_resource type="Script" uid="uid://bebbiqbxsmp3h" path="res://components/hitbox_component.gd" id="6_rlso7"]
 [ext_resource type="Texture2D" uid="uid://cddhmxkxm8ufg" path="res://assets/sprites/animation/characterAnimation/playerWalkingBasicSword.png" id="8_0xsky"]
 [ext_resource type="Script" uid="uid://btloy5hsb6xpi" path="res://components/state_component.gd" id="12_4g463"]
 [ext_resource type="Script" uid="uid://30uqepvbd8ib" path="res://components/power_up_component.gd" id="13_0xsky"]
@@ -410,7 +410,6 @@ metadata/_custom_type_script = "uid://bebbiqbxsmp3h"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent2" unique_id=1881164744]
 position = Vector2(27, 2)
 shape = SubResource("RectangleShape2D_7njxb")
-pitch_scale = 1.6
 
 [node name="StateComponent" type="Node" parent="." unique_id=551607102]
 script = ExtResource("12_4g463")
