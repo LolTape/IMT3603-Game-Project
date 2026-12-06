@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b75myf3u1rhnd"]
 
 [ext_resource type="Script" uid="uid://c6dqr05co7880" path="res://hud.gd" id="1_37p78"]
+[ext_resource type="Script" uid="uid://b6fpqv4x1m3wi" path="res://scripts/coin_label.gd" id="2_8sq4i"]
 [ext_resource type="Texture2D" uid="uid://cadjqgv26a7hv" path="res://assets/sprites/items/coins/coin001.png" id="2_64ctp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_640wx"]
@@ -66,6 +67,7 @@ offset_top = 2.0
 offset_right = 204.0
 offset_bottom = 26.0
 text = "5"
+script = ExtResource("2_8sq4i")
 
 [node name="TextureRect" type="TextureRect" parent="Control" unique_id=1308109348]
 layout_mode = 0

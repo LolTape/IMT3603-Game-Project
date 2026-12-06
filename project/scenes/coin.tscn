@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bjflk3ifhf86x"]
 
 [ext_resource type="Texture2D" uid="uid://cxjrvntt0axk5" path="res://assets/sprites/items/coins/CoinAnimation/coin001Spinning.png" id="1_rwqht"]
-[ext_resource type="Script" uid="uid://i2jdt0gyceoo" path="res://scripts/coin.gd" id="2_i64fm"]
+[ext_resource type="Script" uid="uid://dtrdlaup5xmks" path="res://scripts/coin.gd" id="2_i64fm"]
+[ext_resource type="Script" uid="uid://i2jdt0gyceoo" path="res://scripts/coin_hitbox.gd" id="3_11l1o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i64fm"]
 atlas = ExtResource("1_rwqht")
@@ -99,6 +100,7 @@ animations = [{
 size = Vector2(14, 14)
 
 [node name="Coin" type="Node2D" unique_id=2101730110]
+script = ExtResource("2_i64fm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=967467564]
 sprite_frames = SubResource("SpriteFrames_3phul")
@@ -108,7 +110,7 @@ frame_progress = 0.87923235
 [node name="Area2D" type="Area2D" parent="." unique_id=1694235279 node_paths=PackedStringArray("sprite")]
 collision_layer = 51
 collision_mask = 51
-script = ExtResource("2_i64fm")
+script = ExtResource("3_11l1o")
 sprite = NodePath("../AnimatedSprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1663261437]
