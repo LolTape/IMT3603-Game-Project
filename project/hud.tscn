@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b75myf3u1rhnd"]
 
-[ext_resource type="Script" uid="uid://cf7424ibsxmc2" path="res://hud.gd" id="1_37p78"]
+[ext_resource type="Script" uid="uid://c6dqr05co7880" path="res://hud.gd" id="1_37p78"]
+[ext_resource type="Texture2D" uid="uid://cadjqgv26a7hv" path="res://assets/sprites/items/coins/coin001.png" id="2_64ctp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_640wx"]
 bg_color = Color(0, 0, 0, 1)
@@ -57,3 +58,19 @@ step = 0.001
 value = 70.0
 rounded = true
 show_percentage = false
+
+[node name="Label" type="Label" parent="Control" unique_id=1789075408]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 2.0
+offset_right = 204.0
+offset_bottom = 26.0
+text = "5"
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1308109348]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 27.0
+texture = ExtResource("2_64ctp")
