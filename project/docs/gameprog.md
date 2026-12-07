@@ -15,7 +15,20 @@
 
 ## Group discussion on development process
 Insert big yap session
-**INSERT ROLE DISCUSSION**
+
+### Roles
+In this course we are introduced to the Six-Animal Model for better working together as a team. A team is best built by one of each animal in the team. Our team was originaly composed of several duplicates of roles. Like we had 2 bears, 2 wolfs and 2 owls we solved this by assigning roles based on the secondary animial if possible and what roles people was willing to take.
+
+#### **Given roles**
+- lucasjk - Bear
+- idaclo - Cat
+- chrhenr - Wolf
+- chridamm - Rabbit
+- andrecme - Puppy
+- ifeoluao - Owl
+
+During the project itself we did go a bit away from the different roles we was given, but also kept some aspect of them. The Wolf and Bear did  lot of the leading of the group and starting the meetings as needed and contacting the group. We also shared a lot of the minor taskes like who wrote the meeting summaries or who helped finding bugs and issues.
+
 
 ### Strengths and weaknesses of Godot
 #### pros:
