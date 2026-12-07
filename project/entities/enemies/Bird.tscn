@@ -1,11 +1,122 @@
 [gd_scene format=3 uid="uid://cf6rw1eahahg1"]
 
 [ext_resource type="Script" uid="uid://d7jloq1pk2nt" path="res://entities/enemies/Bird.gd" id="1_bychn"]
-[ext_resource type="Texture2D" uid="uid://dkvsln8scg5ep" path="res://assets/sprites/Wolf_Placeholder.png" id="1_mhnpo"]
+[ext_resource type="Texture2D" uid="uid://d02i0clyoffwq" path="res://assets/sprites/animation/birdAnimation/bird001Attack001.png" id="2_1i7dl"]
 [ext_resource type="Script" uid="uid://go64xmw3tbop" path="res://components/health_component.gd" id="2_hp7qb"]
 [ext_resource type="Script" uid="uid://ckghf7s2cwfre" path="res://components/hurtbox_component.gd" id="3_bychn"]
+[ext_resource type="Texture2D" uid="uid://c5axnwmi70pc5" path="res://assets/sprites/animation/birdAnimation/bird001flying001.png" id="3_ho8ai"]
 [ext_resource type="Script" uid="uid://bebbiqbxsmp3h" path="res://components/hitbox_component.gd" id="4_l24s3"]
+[ext_resource type="Texture2D" uid="uid://bdso1uk25upfm" path="res://assets/sprites/bird001.png" id="4_mop6g"]
 [ext_resource type="PackedScene" uid="uid://80xd1laqjcwm" path="res://components/Vision_Component.tscn" id="6_74lv3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqoy3"]
+atlas = ExtResource("2_1i7dl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2y7n"]
+atlas = ExtResource("2_1i7dl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy4uv"]
+atlas = ExtResource("2_1i7dl")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54r1t"]
+atlas = ExtResource("2_1i7dl")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tk22a"]
+atlas = ExtResource("2_1i7dl")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dkac"]
+atlas = ExtResource("2_1i7dl")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgq5n"]
+atlas = ExtResource("2_1i7dl")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5atbu"]
+atlas = ExtResource("2_1i7dl")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1i7dl"]
+atlas = ExtResource("3_ho8ai")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho8ai"]
+atlas = ExtResource("3_ho8ai")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mop6g"]
+atlas = ExtResource("3_ho8ai")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tp1n"]
+atlas = ExtResource("3_ho8ai")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gq20"]
+atlas = ExtResource("4_mop6g")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqoy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2y7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy4uv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54r1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tk22a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dkac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgq5n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5atbu")
+}],
+"loop": 0,
+"name": &"BirdAttack",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1i7dl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho8ai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mop6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tp1n")
+}],
+"loop": 1,
+"name": &"BirdFlying",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gq20")
+}],
+"loop": 1,
+"name": &"BirdIdle",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hwu2"]
 size = Vector2(16, 14)
@@ -24,10 +135,11 @@ collision_layer = 4
 script = ExtResource("1_bychn")
 max_health = 10.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680002173]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1866751970]
 position = Vector2(0, 1)
-scale = Vector2(0.018763803, 0.012500002)
-texture = ExtResource("1_mhnpo")
+scale = Vector2(1, 0.684)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"BirdFlying"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1909759327]
 position = Vector2(0, 1)
