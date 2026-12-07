@@ -16,6 +16,8 @@
 ## Group discussion on development process
 Insert big yap session
 
+### Development process 
+We had a hard time agreeing on what to do with branches. We of course had a main branch from the start but we were discussing for a good while that we were gonna have a development branch which we ended up agreeing on. We agreed to only push into development through Pull Requests. We didn't set up repo rules, so at some point main was pushed to instead of development which caused som issues. 
 ### Roles
 In this course we are introduced to the Six-Animal Model for better working together as a team. A team is best built by one of each animal in the team. Our team was originaly composed of several duplicates of roles. Like we had 2 bears, 2 wolfs and 2 owls we solved this by assigning roles based on the secondary animial if possible and what roles people was willing to take.
 
