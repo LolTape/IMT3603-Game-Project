@@ -19,16 +19,19 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Option1" type="Button" parent="Row" unique_id=1073911390]
-custom_minimum_size = Vector2(50, 100)
-custom_maximum_size = Vector2(100, 200)
+custom_minimum_size = Vector2(120, 200)
+custom_maximum_size = Vector2(120, 200)
 layout_mode = 2
+autowrap_mode = 3
 
 [node name="Option2" type="Button" parent="Row" unique_id=735745676]
-custom_minimum_size = Vector2(50, 100)
-custom_maximum_size = Vector2(100, 200)
+custom_minimum_size = Vector2(120, 200)
+custom_maximum_size = Vector2(120, 200)
 layout_mode = 2
+autowrap_mode = 3
 
 [node name="Option3" type="Button" parent="Row" unique_id=1530494768]
-custom_minimum_size = Vector2(50, 100)
-custom_maximum_size = Vector2(100, 200)
+custom_minimum_size = Vector2(120, 200)
+custom_maximum_size = Vector2(120, 200)
 layout_mode = 2
+autowrap_mode = 3
