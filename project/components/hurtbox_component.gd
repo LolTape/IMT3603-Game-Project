@@ -21,7 +21,13 @@ func take_hit(attack: float, attacker: HitboxComponent) -> void:
 		return
 	if !invis_time:
 		health_component.damage(attack)
-		apply_knockback.emit(1.0, Vector2(attacker.get_parent().facingDirection, -0.3))
+
+	var direction = attacker.get_parent().facingDirection
+
+	if direction is Vector2:
+		apply_knockback.emit(1.0, direction)
+	else:
+		apply_knockback.emit(1.0, Vector2(direction, -0.3))
 
 func _process(delta: float) -> void:
 	invis_time = max(invis_time - delta, 0.0)

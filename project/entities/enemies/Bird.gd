@@ -92,6 +92,7 @@ func _on_animation_finished() -> void:
 		attacking = false
 
 func _ready() -> void:
+	health.died.connect(_on_died)
 	$PatrolTimer.start()
 	player = get_tree().get_first_node_in_group("player")
 	health.max_health = max_health
