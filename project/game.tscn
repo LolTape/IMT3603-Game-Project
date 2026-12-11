@@ -5,10 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://dgcyvd4stwh4j" path="res://levels/level_1.tscn" id="2_vef74"]
 [ext_resource type="PackedScene" uid="uid://boeel5o3hadjx" path="res://levels/level_2.tscn" id="3_vef74"]
 [ext_resource type="Script" uid="uid://d22up4yejjfqu" path="res://camera_2d.gd" id="7_vef74"]
+[ext_resource type="AudioStream" uid="uid://nwlbkxfoymv3" path="res://assets/sound/Sword_sound2.mp3" id="8_hve3p"]
 [ext_resource type="Script" uid="uid://btloy5hsb6xpi" path="res://components/state_component.gd" id="8_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://b75myf3u1rhnd" path="res://hud.tscn" id="10_hve3p"]
-[ext_resource type="PackedScene" uid="uid://bgiompla5rsgo" path="res://pause_menu.tscn" id="11_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://cf6rw1eahahg1" path="res://entities/enemies/Bird.tscn" id="11_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://bgiompla5rsgo" path="res://pause_menu.tscn" id="12_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://djj8p78qjaohh" path="res://game_over_screen.tscn" id="13_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://4lxdkhkxnddk" path="res://powers/powerupPickup.tscn" id="15_7sc4i"]
+[ext_resource type="PackedScene" uid="uid://bjflk3ifhf86x" path="res://scenes/coin.tscn" id="16_80cx4"]
 
 [node name="Game" type="Node2D" unique_id=1185205600]
 script = ExtResource("1_j5wjh")
@@ -19,8 +23,8 @@ levels = Array[PackedScene]([ExtResource("2_vef74"), ExtResource("3_vef74")])
 [node name="player" parent="." unique_id=262826605 instance=ExtResource("1_80nbo")]
 position = Vector2(32, -100)
 slide_on_ceiling = false
-max_health = 20.0
 speed = 220.0
+knockback_strength = 400.0
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1274321321]
 script = ExtResource("7_vef74")
@@ -29,8 +33,31 @@ script = ExtResource("7_vef74")
 script = ExtResource("8_mfdv2")
 metadata/_custom_type_script = "uid://btloy5hsb6xpi"
 
+[node name="AttackSound1" type="AudioStreamPlayer2D" parent="player" unique_id=1206258651]
+
+[node name="AttackSound2" type="AudioStreamPlayer2D" parent="player" unique_id=589893631]
+stream = ExtResource("8_hve3p")
+
 [node name="HUD" parent="." unique_id=1638831020 instance=ExtResource("10_hve3p")]
 
-[node name="PauseMenu" parent="." unique_id=1454848845 instance=ExtResource("11_mfdv2")]
+[node name="Bird1" parent="." unique_id=1644494749 instance=ExtResource("11_mfdv2")]
+position = Vector2(44, -181)
+
+[node name="PauseMenu" parent="." unique_id=1454848845 instance=ExtResource("12_mfdv2")]
 
 [node name="GameOverScreen" parent="." unique_id=1407017609 instance=ExtResource("13_lc2xo")]
+
+[node name="PowerupPickup" parent="." unique_id=914460344 instance=ExtResource("15_7sc4i")]
+position = Vector2(-20, -100)
+collision_mask = 2
+
+[node name="Coins" type="Node" parent="." unique_id=1804381054]
+
+[node name="Coin" parent="Coins" unique_id=2101730110 instance=ExtResource("16_80cx4")]
+position = Vector2(218, -140)
+
+[node name="Coin2" parent="Coins" unique_id=1513704807 instance=ExtResource("16_80cx4")]
+position = Vector2(80, -201)
+
+[connection signal="coin_collected" from="Coins/Coin" to="HUD" method="_on_coin_coin_collected"]
+[connection signal="coin_collected" from="Coins/Coin2" to="HUD" method="_on_coin_coin_collected"]
