@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dyxijsg25bvum"]
+
+[ext_resource type="Script" uid="uid://30uqepvbd8ib" path="res://components/power_up_component.gd" id="1_23pa6"]
+
+[node name="DirectionalDash" type="Node" unique_id=394049255]
+script = ExtResource("1_23pa6")
+metadata/_custom_type_script = "uid://30uqepvbd8ib"
