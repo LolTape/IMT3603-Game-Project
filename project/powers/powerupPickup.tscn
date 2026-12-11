@@ -5,9 +5,7 @@
 [ext_resource type="Script" uid="uid://cnsa6gi0cfrf4" path="res://powers/resources/powerup_description.gd" id="2_6fhbn"]
 [ext_resource type="Resource" uid="uid://bewdcsvoeuvia" path="res://powers/resources/powerup_description/invincibility_dash.tres" id="3_4dmys"]
 [ext_resource type="Resource" uid="uid://cxw0kiunk8yrq" path="res://powers/resources/powerup_description/placeholder.tres" id="4_4dkiw"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ostoq"]
-size = Vector2(20, 20)
+[ext_resource type="Texture2D" uid="uid://dqitdiik8r00g" path="res://assets/sprites/items/weapons/hammers/DaedalusHammer001.png" id="5_4dmys"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(30, 30)
@@ -17,7 +15,7 @@ script = ExtResource("1_jpm1n")
 pool = Array[ExtResource("2_6fhbn")]([ExtResource("3_4dmys"), ExtResource("4_4dkiw"), ExtResource("4_4dkiw")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=509143490]
-texture = SubResource("PlaceholderTexture2D_ostoq")
+texture = ExtResource("5_4dmys")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=707872835]
 shape = SubResource("RectangleShape2D_ostoq")

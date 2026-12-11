@@ -33,7 +33,7 @@ extends CharacterBody2D
 # Gets the deathsound that will be called later
 @onready var death_sound: AudioStreamPlayer2D = $DeathSound
 
-@onready var bird_static: Sprite2D = $Sprite2D
+@onready var animation: AnimatedSprite2D = $AnimatedSprite2D
 @onready var patrolTimer: Timer = $PatrolTimer
 
 
@@ -65,18 +65,31 @@ func _enemyDirection() -> int:
 func _swapDirection() -> void:
 	if facingDirection == left:
 		facingDirection = right
-		bird_static.flip_h = false
+		animation.flip_h = false
 
 		
 		
 	else:
 		facingDirection = left
-		bird_static.flip_h = true
+		animation.flip_h = true
 
 func _on_patrol_timer_timeout() -> void:
 	if not aggroed and not flightRecovery:
 		_swapDirection()
 
+func _update_animation() -> void:
+	if attacking:
+		return
+	
+	if aggroed and global_position.distance_to(player.global_position) <= AttackRange:
+		attacking = true
+		animation.play("BirdAttack")
+	else:
+		animation.play("BirdFlying")
+
+func _on_animation_finished() -> void:
+	if animation.animation == "BirdAttack":
+		attacking = false
 
 func _ready() -> void:
 	$PatrolTimer.start()
@@ -86,6 +99,8 @@ func _ready() -> void:
 	vision.fov_degrees = fovDegrees
 	vision.vision_length = visionLength
 	velocity.x = speed
+	animation.animation_finished.connect(_on_animation_finished)
+	animation.play("BirdFlying")
 
 func _physics_process(delta: float) -> void:
 	if player == null:
@@ -142,13 +157,15 @@ func _physics_process(delta: float) -> void:
 			patrolDirection = patrolDirection.rotated(wobble)
 			velocity = patrolDirection * speed
 
+	_update_animation()
 	move_and_slide()
+	
 
 ## Stops the entity physics processing and removes the player
 ## from the scene when their health reaches zero.
 func _on_died() -> void:
 	set_physics_process(false)
+	animation.stop()
 	death_sound.play()
 	await death_sound.finished
 	queue_free()
-
