@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyxijsg25bvum"]
 
-[ext_resource type="Script" uid="uid://30uqepvbd8ib" path="res://components/power_up_component.gd" id="1_23pa6"]
+[ext_resource type="Script" uid="uid://dyh0u8wygpqi1" path="res://powers/scripts/directional_dash.gd" id="1_23pa6"]
 
 [node name="DirectionalDash" type="Node" unique_id=394049255]
 script = ExtResource("1_23pa6")
