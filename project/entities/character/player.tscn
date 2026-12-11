@@ -363,7 +363,6 @@ dash_i_time = 0.5
 jump_height = 100.0
 jump_time_to_peak = 0.6
 jump_time_to_descent = 0.6
-knockback_multiplier = 400.0
 sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1922631236]
@@ -396,6 +395,7 @@ shape = SubResource("RectangleShape2D_4hwu2")
 stream = ExtResource("5_3ekpe")
 
 [node name="HitboxComponent1" type="Area2D" parent="." unique_id=73874295]
+collision_mask = 64
 script = ExtResource("6_rlso7")
 metadata/_custom_type_script = "uid://bebbiqbxsmp3h"
 
@@ -404,6 +404,7 @@ position = Vector2(18, 1)
 shape = SubResource("RectangleShape2D_a27up")
 
 [node name="HitboxComponent2" type="Area2D" parent="." unique_id=641118699]
+collision_mask = 64
 script = ExtResource("6_rlso7")
 metadata/_custom_type_script = "uid://bebbiqbxsmp3h"
 
