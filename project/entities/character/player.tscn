@@ -364,6 +364,7 @@ jump_height = 100.0
 jump_time_to_peak = 0.6
 jump_time_to_descent = 0.6
 sprite = NodePath("AnimatedSprite2D")
+coyote_time = 0.1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1922631236]
 texture_filter = 1

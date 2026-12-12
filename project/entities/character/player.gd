@@ -43,6 +43,9 @@ var facingDirection: int = 1
 
 @export var sprite : AnimatedSprite2D
 
+@export var coyote_time = 0.1
+var coyote_timer = 0.0
+
 
 @onready var powers: Node = $PowerupComponent/Powers
 var directional_dash: Node = null
@@ -86,7 +89,7 @@ func _process(delta: float) -> void:
 		_test_powerup()
 
 func jump():
-	if is_on_floor():
+	if coyote_timer > 0.0:
 		velocity.y += jump_velocity
 
 func dash(dash_dir: Vector2) -> void: 
@@ -144,15 +147,22 @@ func attack2() -> void:
 	is_attacking = false
 
 
+func get_coyote_time(delta: float) -> void:
+	if is_on_floor():
+		coyote_timer = coyote_time
+	else:
+		coyote_timer -= delta
+
 func _physics_process(delta: float):
 	input_h_dir = Input.get_axis("left", "right")
+
+	get_coyote_time(delta)
 
 	if Input.is_action_just_pressed("jump"):
 		jump()
 
 	if Input.is_action_just_pressed("dash"):
 		dash(directional_dash.get_dash_direction() if directional_dash else Vector2(input_h_dir, 0))
-
 
 	var target_velocity = input_h_dir * speed
 	var acceleration = (speed * delta) / time_to_top_speed 
