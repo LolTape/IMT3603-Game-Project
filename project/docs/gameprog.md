@@ -23,6 +23,9 @@ We had a hard time agreeing on what to do with branches. We of course had a Main
 
 We are lucky that no major issues happened through our development. We should have discussed more before starting so everyone would be on the same page. And some of the stuff we discussed should have been enforced somehow. Below are some things we could/should have enforced/discussed more:
 
+#### GDD
+The GDD document proved to be very useful as an initial planning tool which is also how we used it.  In the very first meetings we went over ideas and brainstormed them to fill out the GDD as asked of us. This turned out to be very useful as it gave us a clearer vision of what we wanted to develop, where to start and who wanted to work on what. It taught us the importance of having a planning phase that included a structured vision document to help ferment our ideas into something that could stick. Without it or the ideas being written down structurally and assigning interest I would imagine a lot more chaos where the vision would be a mix of ideas and less structure during the development process as a whole.
+
 #### Restrict Main
 To make sure main never is ahead of development. This would stop anyone from merging into main by accident.
 - Enable branch protection rules:
