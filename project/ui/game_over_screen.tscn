@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://djj8p78qjaohh"]
 
-[ext_resource type="Script" uid="uid://biqmsiq1vvwua" path="res://game_over_screen.gd" id="1_lqr8p"]
+[ext_resource type="Script" uid="uid://biqmsiq1vvwua" path="res://ui/game_over_screen.gd" id="1_lqr8p"]
 [ext_resource type="AudioStream" uid="uid://cfsjv1kdc3cet" path="res://assets/sound/Alpha_wolf_meme.mp3" id="2_0ccdq"]
 [ext_resource type="FontFile" uid="uid://cjc8574gq2vnm" path="res://assets/font/Metamorphous-Regular.ttf" id="7_hu0b6"]
 

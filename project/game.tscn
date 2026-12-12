@@ -9,9 +9,9 @@
 [ext_resource type="Script" uid="uid://d22up4yejjfqu" path="res://camera_2d.gd" id="7_vef74"]
 [ext_resource type="AudioStream" uid="uid://nwlbkxfoymv3" path="res://assets/sound/Sword_sound2.mp3" id="8_hve3p"]
 [ext_resource type="Script" uid="uid://btloy5hsb6xpi" path="res://components/state_component.gd" id="8_mfdv2"]
-[ext_resource type="PackedScene" uid="uid://b75myf3u1rhnd" path="res://hud.tscn" id="10_hve3p"]
-[ext_resource type="PackedScene" uid="uid://bgiompla5rsgo" path="res://pause_menu.tscn" id="12_mfdv2"]
-[ext_resource type="PackedScene" uid="uid://djj8p78qjaohh" path="res://game_over_screen.tscn" id="13_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://b75myf3u1rhnd" path="res://ui/hud.tscn" id="10_hve3p"]
+[ext_resource type="PackedScene" uid="uid://bgiompla5rsgo" path="res://ui/pause_menu.tscn" id="12_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://djj8p78qjaohh" path="res://ui/game_over_screen.tscn" id="13_lc2xo"]
 
 [node name="Game" type="Node2D" unique_id=1185205600]
 script = ExtResource("1_j5wjh")

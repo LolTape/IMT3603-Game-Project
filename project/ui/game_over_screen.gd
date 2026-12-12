@@ -40,7 +40,7 @@ func on_retry_button_pressed():
 func on_main_menu_button_pressed():
 	# Need too unpause the game before going to the title screen
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://title_screen.tscn")
+	get_tree().change_scene_to_file("res://ui/title_screen.tscn")
 
 # Quit button
 func on_quit_button_pressed():
