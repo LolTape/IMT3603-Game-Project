@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PowerUp" format=3 uid="uid://dbybmnw5ue2eq"]
+
+[ext_resource type="Script" uid="uid://cnsa6gi0cfrf4" path="res://powers/resources/powerup_description.gd" id="1_gw75d"]
+[ext_resource type="PackedScene" uid="uid://c1j7ws1sxg685" path="res://powers/scenes/directional_dash.tscn" id="1_o248v"]
+
+[resource]
+script = ExtResource("1_gw75d")
+name = "Directional Dash"
+description = "Lets player dash vertically too, based on input direction."
+powerupScene = ExtResource("1_o248v")
+metadata/_custom_type_script = "uid://cnsa6gi0cfrf4"

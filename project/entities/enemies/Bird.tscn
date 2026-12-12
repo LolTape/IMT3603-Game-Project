@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bebbiqbxsmp3h" path="res://components/hitbox_component.gd" id="4_l24s3"]
 [ext_resource type="Texture2D" uid="uid://bdso1uk25upfm" path="res://assets/sprites/bird001.png" id="4_mop6g"]
 [ext_resource type="PackedScene" uid="uid://80xd1laqjcwm" path="res://components/Vision_Component.tscn" id="6_74lv3"]
+[ext_resource type="AudioStream" uid="uid://bl1om1uxnhoye" path="res://assets/sound/yoda_death_sound.mp3" id="9_ho8ai"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pqoy3"]
 atlas = ExtResource("2_1i7dl")
@@ -181,5 +182,8 @@ shape = SubResource("RectangleShape2D_74lv3")
 
 [node name="PatrolTimer" type="Timer" parent="." unique_id=283094673]
 wait_time = 2.0
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=539652842]
+stream = ExtResource("9_ho8ai")
 
 [connection signal="timeout" from="PatrolTimer" to="." method="_on_patrol_timer_timeout"]
