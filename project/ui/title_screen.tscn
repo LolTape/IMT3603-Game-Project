@@ -121,7 +121,7 @@ text = "Start"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9098039, 0.8627451, 0.7529412, 1)
 theme_override_fonts/font = ExtResource("2_ak2if")
-text = "Settings"
+text = "Controls"
 
 [node name="QuitButton" type="Button" parent="VBoxContainer/Buttons" unique_id=1428638266]
 layout_mode = 2
