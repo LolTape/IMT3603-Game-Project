@@ -45,6 +45,7 @@ var facingDirection: int = 1
 
 
 @onready var powers: Node = $PowerupComponent/Powers
+var directional_dash: Node = null
 @export var test_powerup: PowerUp
 
 func equip(powerup: PowerUp) -> void:
