@@ -67,6 +67,7 @@ func _ready() -> void:
 	health.state = state
 	health.died.connect(_on_died)
 	hitbox1.monitoring = false
+	hitbox2.monitoring = false
 	$HurtboxComponent.apply_knockback.connect(_knockback)
 
 
