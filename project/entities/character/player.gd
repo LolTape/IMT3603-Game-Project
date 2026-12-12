@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody2D
 
 @export var max_health: float = 100.0
@@ -24,6 +25,8 @@ extends CharacterBody2D
 @export var jump_time_to_peak : float
 @export var jump_time_to_descent : float
 
+@export var knockback_strength : float
+
 @onready var jump_velocity : float = ((2.0 * jump_height) / jump_time_to_peak) * -1.0
 @onready var jump_gravity : float = ((2.0 * jump_height) / pow(jump_time_to_peak, 2.0)) * 1.0
 @onready var fall_gravity : float = ((-2.0 * jump_height) / (jump_time_to_descent * jump_time_to_descent)) * -1.0
@@ -35,9 +38,26 @@ extends CharacterBody2D
 
 @export var lunge_speed: float = 800.0
 @export var lunge_duration: float = 0.25
+var facingDirection: int = 1
 
 
 @export var sprite : AnimatedSprite2D
+
+@export var coyote_time = 0.1
+var coyote_timer = 0.0
+
+
+@onready var powers: Node = $PowerupComponent/Powers
+var directional_dash: Node = null
+@export var test_powerup: PowerUp
+
+func equip(powerup: PowerUp) -> void:
+	var instance := powerup.powerupScene.instantiate()
+	powers.add_child(instance)
+
+func _test_powerup() -> void:
+	print("Equipping test powerup: ", test_powerup.name)
+	equip(test_powerup)
 
 var dash_cd = 0
 ## input horizontal direction
@@ -51,6 +71,9 @@ func _ready() -> void:
 	health.state = state
 	health.died.connect(_on_died)
 	hitbox1.monitoring = false
+	hitbox2.monitoring = false
+	$HurtboxComponent.apply_knockback.connect(_knockback)
+
 
 
 
@@ -60,9 +83,26 @@ func _process(delta: float) -> void:
 		attack1()
 	if Input.is_action_just_pressed("Attack 2"):
 		attack2()
+	dash_cd = max(dash_cd - delta, 0.0)
+	if input_h_dir != 0:
+		var new_direction = int(sign(input_h_dir))
+
+		if new_direction != facingDirection:
+			facingDirection = new_direction
+			sprite.flip_h = facingDirection == -1
+			update_hitbox_direction()
+	if test_powerup:
+		_test_powerup()
+
+
+func update_hitbox_direction() -> void:
+	var direction = facingDirection
+
+	hitbox1.scale.x = abs(hitbox1.scale.x) * direction
+	hitbox2.scale.x = abs(hitbox2.scale.x) * direction
 
 func jump():
-	if is_on_floor():
+	if coyote_timer > 0.0:
 		velocity.y += jump_velocity
 
 func dash(dash_dir: Vector2) -> void: 
@@ -71,12 +111,15 @@ func dash(dash_dir: Vector2) -> void:
 
 	dash_cd = dash_cooldown
 	velocity += dash_dir * dash_speed
-	state.set_state(StateComponent.State.IFRAMES, dash_i_time)
+	Signals.on_dash.emit()
+	
 	
 func gravity() -> float:
 	var base_gravity = jump_gravity if velocity.y < 0.0 else fall_gravity
-	if !Input.is_action_pressed("jump"): # if jump is release, fall faster
+
+	if !Input.is_action_pressed("jump"):
 		return 2 * base_gravity
+
 	return base_gravity
 
 var is_attacking: bool = false
@@ -105,7 +148,7 @@ func attack2() -> void:
 
 	var direction = 1.0
 
-	if $Sprite2D.flip_h:
+	if sprite.flip_h:
 		direction = -1.0
 
 	velocity.x = direction * lunge_speed
@@ -116,24 +159,22 @@ func attack2() -> void:
 	is_attacking = false
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	dash_cd = max(dash_cd - delta, 0.0)
-	if input_h_dir != 0:
-		sprite.flip_h = input_h_dir != 1
-	if Input.is_action_just_pressed("Attack 1"):
-		attack()
-
+func get_coyote_time(delta: float) -> void:
+	if is_on_floor():
+		coyote_timer = coyote_time
+	else:
+		coyote_timer -= delta
 
 func _physics_process(delta: float):
 	input_h_dir = Input.get_axis("left", "right")
+
+	get_coyote_time(delta)
 
 	if Input.is_action_just_pressed("jump"):
 		jump()
 
 	if Input.is_action_just_pressed("dash"):
-		dash(Vector2(input_h_dir, 0))
-
+		dash(directional_dash.get_dash_direction() if directional_dash else Vector2(input_h_dir, 0))
 
 	var target_velocity = input_h_dir * speed
 	var acceleration = (speed * delta) / time_to_top_speed 
@@ -147,8 +188,8 @@ func _physics_process(delta: float):
 # Animation for the player
 func update_animation():
 	if not is_on_floor():
-		if sprite.animation != "jump":
-			sprite.animation = "jump"
+		if sprite.animation != "jumpWithBasicSword":
+			sprite.animation = "jumpWithBasicSword"
 		sprite.pause()
 		
 		# pause sprite so jump animation is correct by time in air
@@ -160,18 +201,22 @@ func update_animation():
 			sprite.frame = 4
 		else:
 			sprite.frame = 5
+	elif is_attacking:
+		sprite.play("basicAttack")
 	elif velocity.x != 0:
-		sprite.play("walking")
+		sprite.play("walkingWithBasicSword")
 	else:
-		sprite.play("idle")
+		sprite.play("idleWithBasicSword")
 	
 ## Stops the player's physics processing and removes the player
 ## from the scene when their health reaches zero.
 func _on_died() -> void:
 	state.set_state(StateComponent.State.DEAD, INT64_MAX) # dead for a LOOONNNGG time (about 500 million years)
 	set_physics_process(false)
-	death_sound.play()
-	await death_sound.finished
-	queue_free()
+	hide()
+	# Adding a timer so health bar has time to reach 0 before game over screen is shown
+	await get_tree().create_timer(0.3).timeout
+	get_tree().call_group("game_over", "show_game_over" )
 
-	
+func _knockback(strength: float, direction: Vector2) -> void:
+	velocity += strength * knockback_strength * direction.normalized()

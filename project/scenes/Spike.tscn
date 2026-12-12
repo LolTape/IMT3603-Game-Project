@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bqfd4f5t8i8sy"]
+
+[ext_resource type="Script" uid="uid://u0jdqwu6ecm7" path="res://scenes/spike.gd" id="1_alo23"]
+[ext_resource type="Script" uid="uid://bebbiqbxsmp3h" path="res://components/hitbox_component.gd" id="1_nhxoo"]
+[ext_resource type="Texture2D" uid="uid://dfua2l5tihxwu" path="res://assets/sprites/items/placeables/Spikes001FloorWithGrass.png" id="2_5ieuq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4hwu2"]
+size = Vector2(32, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0mwmh"]
+size = Vector2(26, 9)
+
+[node name="Node2D" type="Node2D" unique_id=957121652]
+script = ExtResource("1_alo23")
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=1677493779]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("1_nhxoo")
+metadata/_custom_type_script = "uid://bebbiqbxsmp3h"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=876031972]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_4hwu2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1045755024]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1751794934]
+position = Vector2(0, 11.5)
+shape = SubResource("RectangleShape2D_0mwmh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=587479519]
+texture = ExtResource("2_5ieuq")

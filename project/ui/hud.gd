@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @onready var health_bar: ProgressBar = $Control/MarginContainer/VBoxContainer/HealthBar
+@onready var coin_counter = $Control/Label
 
 var health: HealthComponent
 var health_tween: Tween
@@ -28,3 +29,7 @@ func _on_health_changed(new_amount: float) -> void:
 	health_tween.set_trans(Tween.TRANS_QUAD)
 	health_tween.set_ease(Tween.EASE_OUT)
 	health_tween.tween_property(health_bar, "value", new_amount, 0.3)
+
+
+func _on_coin_coin_collected() -> void:
+	coin_counter._coin_collected()

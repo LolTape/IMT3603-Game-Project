@@ -6,6 +6,8 @@ func _ready():
 
 # Clicking Esc to get the pause menu
 func _input(event):
+	if get_tree().paused and not visible:
+		return # If game was paused by something else, like death
 	if event.is_action_pressed("pause"):
 		toggle_pause()
 
@@ -24,7 +26,7 @@ func on_resume_button_pressed():
 func on_main_menu_button_pressed():
 	# Need too unpause the game before going to the title screen
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://title_screen.tscn")
+	get_tree().change_scene_to_file("res://ui/title_screen.tscn")
 
 # Quit button
 func on_quit_button_pressed():
