@@ -81,10 +81,21 @@ func _process(delta: float) -> void:
 		attack2()
 	dash_cd = max(dash_cd - delta, 0.0)
 	if input_h_dir != 0:
-		facingDirection = int(sign(input_h_dir))
-		sprite.flip_h = facingDirection == -1
+		var new_direction = int(sign(input_h_dir))
+
+		if new_direction != facingDirection:
+			facingDirection = new_direction
+			sprite.flip_h = facingDirection == -1
+			update_hitbox_direction()
 	if test_powerup:
 		_test_powerup()
+
+
+func update_hitbox_direction() -> void:
+	var direction = facingDirection
+
+	hitbox1.scale.x = abs(hitbox1.scale.x) * direction
+	hitbox2.scale.x = abs(hitbox2.scale.x) * direction
 
 func jump():
 	if is_on_floor():
