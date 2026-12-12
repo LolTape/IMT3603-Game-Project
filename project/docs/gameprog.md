@@ -25,7 +25,7 @@ We had a hard time agreeing on what to do with branches. We of course had a main
     - Block force pushes.
     - Restrict deletions.
   - Restrict to PRs only from Development with GitHub action workflow.
-  This would make sure main never is ahead of development
+This would make sure main never is ahead of development
 - potentially a pipeline, like auto testing, or auto formating of script files
 - regex check on format of commit messages (eg. that every message must be formated like docs/feat/etc(<FILE>): <message>
 - should have made more clear conventions on how to do it (eg. do we always merge to dev? 1 or many issues per branch?)
