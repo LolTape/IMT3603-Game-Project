@@ -183,6 +183,9 @@ size = Vector2(29, 19.5625)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jgbpd"]
 size = Vector2(640, 298)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u40oc"]
+size = Vector2(27.5, 25)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1752258715]
 collision_layer = 4
 script = ExtResource("1_l24s3")
@@ -219,6 +222,7 @@ collision_layer = 16
 collision_mask = 32
 monitoring = false
 script = ExtResource("4_l24s3")
+attack_damage = 20.0
 metadata/_custom_type_script = "uid://bebbiqbxsmp3h"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=673649240]
@@ -241,3 +245,14 @@ shape = SubResource("RectangleShape2D_jgbpd")
 
 [node name="VisionComponent" parent="." unique_id=1477077008 instance=ExtResource("7_nfqgw")]
 position = Vector2(7.83, -5.625)
+
+[node name="HitboxComponent2" type="Area2D" parent="." unique_id=1128300481]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("4_l24s3")
+attack_damage = 5.0
+metadata/_custom_type_script = "uid://bebbiqbxsmp3h"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent2" unique_id=1714652435]
+position = Vector2(-7.75, 3)
+shape = SubResource("RectangleShape2D_u40oc")
