@@ -22,7 +22,7 @@ Insert big yap session
 - Main was pushed to instead of Development by accident which caused some merge conflict issues.
 - Some pushed directly to Development.
 
-To avoid this, we could have: [restricted main](#restrict-main) and [restricted development](restrict-development)
+To avoid this, we could have: [restricted main](#restrict-main) and [restricted development](#restrict-development)
 
 ##### Restrict Main
 To make sure main never is ahead of development. This would stop anyone from merging into main by accident.
