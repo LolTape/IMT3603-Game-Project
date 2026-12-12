@@ -18,6 +18,9 @@ Insert big yap session
 
 ### Development process 
 
+#### GDD
+The GDD document proved to be very useful as an initial planning tool which is also how we used it.  In the very first meetings we went over ideas and brainstormed them to fill out the GDD as asked of us. This turned out to be very useful as it gave us a clearer vision of what we wanted to develop, where to start and who wanted to work on what. It taught us the importance of having a planning phase that included a structured vision document to help ferment our ideas into something that could stick. Without it or the ideas being written down structurally and assigning interest I would imagine a lot more chaos where the vision would be a mix of ideas and the development process being less structured as a whole.
+
 **main/dev branch:** One of the things we discussed before development was main/dev branch. We agreed to have a Development branch so that Main could be a stable and "test ready" version of our game. We agreed to only merge into Main through Development, and merge into Development through Pull Requests, which was mostly followed. We didn't set up repo rules, so at some point Main was pushed to instead of Development. This didn't cause any major issues. It did cause a merge conflict between main and development that took maximum one hour of our time to fix. At some point Development was directly pushed into. This didn't cause any issues, but it did make not reviewed and potentially not runnable code get into Development. To avoid this, we could have restricted main to make sure main never is ahead of development. This would stop anyone from merging into main by accident:
 - Enable branch protection rules:
   - Require a pull request before merging.
