@@ -1,16 +1,27 @@
 extends Control
 
+signal closed
+
 @onready var key_list: VBoxContainer = %KeyList
+@onready var back_button: Button = $VBoxContainer/Buttons/BackButton
 
 const HIDDEN_ACTIONS := ["debug_pause"]
 
 func _ready():
 	build_key_list()
+	back_button.grab_focus()
 
-	$VBoxContainer/Buttons/BackButton.grab_focus()
+func _on_back_button_pressed() -> void:
+	close()
 
-func _on_back_button_pressed():
-	get_tree().change_scene_to_file("res://ui/title_screen.tscn")
+func close() -> void:
+	closed.emit()
+	queue_free()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		close()
 
 func build_key_list() -> void:
 	for action in InputMap.get_actions():
