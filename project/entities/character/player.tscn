@@ -368,7 +368,7 @@ sprite = NodePath("AnimatedSprite2D")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1922631236]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_4x5yu")
-animation = &"jumpWithBasicSword"
+animation = &"basicAttack"
 speed_scale = 3.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921314063]

@@ -162,8 +162,8 @@ func _physics_process(delta: float):
 # Animation for the player
 func update_animation():
 	if not is_on_floor():
-		if sprite.animation != "jump":
-			sprite.animation = "jump"
+		if sprite.animation != "jumpWithBasicSword":
+			sprite.animation = "jumpWithBasicSword"
 		sprite.pause()
 		
 		# pause sprite so jump animation is correct by time in air
@@ -175,10 +175,12 @@ func update_animation():
 			sprite.frame = 4
 		else:
 			sprite.frame = 5
+	elif is_attacking:
+		sprite.play("basicAttack")
 	elif velocity.x != 0:
-		sprite.play("walking")
+		sprite.play("walkingWithBasicSword")
 	else:
-		sprite.play("idle")
+		sprite.play("idleWithBasicSword")
 	
 ## Stops the player's physics processing and removes the player
 ## from the scene when their health reaches zero.

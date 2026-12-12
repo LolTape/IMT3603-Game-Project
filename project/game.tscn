@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ccr716jhj5jn3" path="res://main.gd" id="1_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://dgcyvd4stwh4j" path="res://levels/level_1.tscn" id="2_vef74"]
 [ext_resource type="PackedScene" uid="uid://bqmwtfvv52frr" path="res://levels/level_CCC.tscn" id="3_lc2xo"]
+[ext_resource type="AudioStream" uid="uid://b8bpna6lgh2en" path="res://assets/sound/Sword_sound1.mp3" id="7_215e1"]
 [ext_resource type="Script" uid="uid://d22up4yejjfqu" path="res://camera_2d.gd" id="7_vef74"]
 [ext_resource type="AudioStream" uid="uid://nwlbkxfoymv3" path="res://assets/sound/Sword_sound2.mp3" id="8_hve3p"]
 [ext_resource type="Script" uid="uid://btloy5hsb6xpi" path="res://components/state_component.gd" id="8_mfdv2"]
@@ -34,6 +35,7 @@ script = ExtResource("8_mfdv2")
 metadata/_custom_type_script = "uid://btloy5hsb6xpi"
 
 [node name="AttackSound1" type="AudioStreamPlayer2D" parent="player" unique_id=1206258651]
+stream = ExtResource("7_215e1")
 
 [node name="AttackSound2" type="AudioStreamPlayer2D" parent="player" unique_id=589893631]
 stream = ExtResource("8_hve3p")
