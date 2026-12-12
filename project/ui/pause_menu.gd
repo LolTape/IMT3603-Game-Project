@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const CONTROLS_SCREEN = preload("res://ui/settings.tscn")
+
 # Hides the menu from start
 func _ready():
 	hide()
@@ -31,3 +33,11 @@ func on_main_menu_button_pressed():
 # Quit button
 func on_quit_button_pressed():
 	get_tree().quit()
+
+func _on_controls_button_pressed() -> void:
+	var controls := CONTROLS_SCREEN.instantiate()
+	add_child(controls)
+	controls.closed.connect(_on_controls_closed)
+
+func _on_controls_closed() -> void:
+	$%ControlsButton.grab_focus()
