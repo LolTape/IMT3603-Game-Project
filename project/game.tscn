@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d1u8u34sb10j7" path="res://entities/character/player.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://ccr716jhj5jn3" path="res://main.gd" id="1_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://dgcyvd4stwh4j" path="res://levels/level_1.tscn" id="2_vef74"]
-[ext_resource type="PackedScene" uid="uid://boeel5o3hadjx" path="res://levels/level_2.tscn" id="3_vef74"]
+[ext_resource type="PackedScene" uid="uid://bqmwtfvv52frr" path="res://levels/level_CCC.tscn" id="3_lc2xo"]
 [ext_resource type="Script" uid="uid://d22up4yejjfqu" path="res://camera_2d.gd" id="7_vef74"]
 [ext_resource type="AudioStream" uid="uid://nwlbkxfoymv3" path="res://assets/sound/Sword_sound2.mp3" id="8_hve3p"]
 [ext_resource type="Script" uid="uid://btloy5hsb6xpi" path="res://components/state_component.gd" id="8_mfdv2"]
@@ -16,7 +16,7 @@
 
 [node name="Game" type="Node2D" unique_id=1185205600]
 script = ExtResource("1_j5wjh")
-levels = Array[PackedScene]([ExtResource("2_vef74"), ExtResource("3_vef74")])
+levels = Array[PackedScene]([ExtResource("2_vef74"), ExtResource("3_lc2xo")])
 
 [node name="LevelContainer" type="Node2D" parent="." unique_id=1913295327]
 
