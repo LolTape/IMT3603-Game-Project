@@ -246,21 +246,21 @@ position = Vector2(1008, -14)
 position = Vector2(1040, -14)
 
 [node name="HintZone" parent="." unique_id=1815740573 instance=ExtResource("11_obtcn")]
-position = Vector2(-536, -159)
+position = Vector2(-536, -132)
 hint_text = "Use A and D to move"
 actions = Array[String](["left", "right"])
 
 [node name="HintZone2" parent="." unique_id=1802544844 instance=ExtResource("11_obtcn")]
-position = Vector2(-269, -159)
+position = Vector2(-270, -132)
 hint_text = "Jump with Space"
 actions = Array[String](["jump"])
 
 [node name="HintZone4" parent="." unique_id=254498498 instance=ExtResource("11_obtcn")]
-position = Vector2(1069, -159)
+position = Vector2(1071, -128)
 hint_text = "Attack with mouse button 1 and 2.. or try to dodge"
 actions = Array[String](["Attack 1", "Attack 2"])
 
 [node name="HintZone3" parent="." unique_id=1335407437 instance=ExtResource("11_obtcn")]
-position = Vector2(2, -158)
+position = Vector2(5, -132)
 hint_text = "dash with shift"
 actions = Array[String](["dash"])
