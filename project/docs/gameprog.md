@@ -18,9 +18,15 @@ Insert big yap session
 
 ### Development process 
 We had a hard time agreeing on what to do with branches. We of course had a main branch from the start but we were discussing for a good while that we were gonna have a development branch which we ended up agreeing on. We agreed to only push into development through Pull Requests. We didn't set up repo rules, so at some point main was pushed to instead of development which caused some issues. This taught us that we, before starting coding, should have set up repo rules for example like:
-- restrict main, so no direct commits
-  - potentially a pipeline, like auto testing, or auto formating of script files
-  - regex check on format of commit messages (eg. that every message must be formated like docs/feat/etc(<FILE>): <message>
+- restrict main:
+  - Enable branch protection rules:
+    - Require a pull request before merging.
+    - Require approvals (optional).
+    - Block force pushes.
+    - Restrict deletions.
+  - Restrict to PRs only from Development with GitHub action workflow.
+- potentially a pipeline, like auto testing, or auto formating of script files
+- regex check on format of commit messages (eg. that every message must be formated like docs/feat/etc(<FILE>): <message>
 - should have made more clear conventions on how to do it (eg. do we always merge to dev? 1 or many issues per branch?)
 
 ### Strengths and weaknesses of Godot
