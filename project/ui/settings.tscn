@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cwcu70lkm7he8"]
 
-[ext_resource type="Script" uid="uid://c2auqhiu5hsox" path="res://settings.gd" id="1_3j6r5"]
+[ext_resource type="Script" uid="uid://c2auqhiu5hsox" path="res://ui/settings.gd" id="1_3j6r5"]
 [ext_resource type="Texture2D" uid="uid://8vv0df534oyc" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 5.png" id="2_3lj6o"]
 [ext_resource type="Texture2D" uid="uid://cnduvf73id1ci" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 4.png" id="3_6mhpt"]
 [ext_resource type="Texture2D" uid="uid://b4vhw6pkn7vek" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 3.png" id="4_ohexs"]

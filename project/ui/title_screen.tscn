@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4ryoxvs3ye46"]
 
-[ext_resource type="Script" uid="uid://df2ifsl01ulrh" path="res://title_screen.gd" id="1_v6p8y"]
+[ext_resource type="Script" uid="uid://df2ifsl01ulrh" path="res://ui/title_screen.gd" id="1_v6p8y"]
 [ext_resource type="Texture2D" uid="uid://8vv0df534oyc" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 5.png" id="2_05l2w"]
 [ext_resource type="FontFile" uid="uid://cjc8574gq2vnm" path="res://assets/font/Metamorphous-Regular.ttf" id="2_ak2if"]
 [ext_resource type="Texture2D" uid="uid://eavuqjy13m7f" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 1.png" id="2_ig5kc"]
