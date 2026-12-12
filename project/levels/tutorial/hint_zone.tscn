@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dpbdqrtd0cfh3"]
+
+[ext_resource type="Script" uid="uid://damebwsa3g1y2" path="res://levels/tutorial/hint_zone.gd" id="1_7yg57"]
+[ext_resource type="FontFile" uid="uid://cjc8574gq2vnm" path="res://assets/font/Metamorphous-Regular.ttf" id="1_lvsw7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(252, 303)
+
+[node name="HintZone" type="Area2D" unique_id=1815740573]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_7yg57")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2059540239]
+position = Vector2(116, 83.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Label" type="Label" parent="." unique_id=50057181]
+z_index = 15
+offset_left = 25.0
+offset_top = 36.0
+offset_right = 115.0
+offset_bottom = 59.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.36862746)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_lvsw7")
+theme_override_font_sizes/font_size = 17
+text = "TestLabel"
+horizontal_alignment = 1
