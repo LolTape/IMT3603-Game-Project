@@ -71,6 +71,7 @@ func _ready() -> void:
 	health.state = state
 	health.died.connect(_on_died)
 	hitbox1.monitoring = false
+	hitbox2.monitoring = false
 	$HurtboxComponent.apply_knockback.connect(_knockback)
 
 
@@ -84,9 +85,21 @@ func _process(delta: float) -> void:
 		attack2()
 	dash_cd = max(dash_cd - delta, 0.0)
 	if input_h_dir != 0:
-		sprite.flip_h = input_h_dir != 1
+		var new_direction = int(sign(input_h_dir))
+
+		if new_direction != facingDirection:
+			facingDirection = new_direction
+			sprite.flip_h = facingDirection == -1
+			update_hitbox_direction()
 	if test_powerup:
 		_test_powerup()
+
+
+func update_hitbox_direction() -> void:
+	var direction = facingDirection
+
+	hitbox1.scale.x = abs(hitbox1.scale.x) * direction
+	hitbox2.scale.x = abs(hitbox2.scale.x) * direction
 
 func jump():
 	if coyote_timer > 0.0:
@@ -103,11 +116,10 @@ func dash(dash_dir: Vector2) -> void:
 	
 func gravity() -> float:
 	var base_gravity = jump_gravity if velocity.y < 0.0 else fall_gravity
-	if !Input.is_action_pressed("jump"): # if jump is release, fall faster
+
+	if !Input.is_action_pressed("jump"):
 		return 2 * base_gravity
-	if input_h_dir != 0:
-		facingDirection = int(sign(input_h_dir))
-		sprite.flip_h = facingDirection == -1
+
 	return base_gravity
 
 var is_attacking: bool = false
@@ -176,8 +188,8 @@ func _physics_process(delta: float):
 # Animation for the player
 func update_animation():
 	if not is_on_floor():
-		if sprite.animation != "jump":
-			sprite.animation = "jump"
+		if sprite.animation != "jumpWithBasicSword":
+			sprite.animation = "jumpWithBasicSword"
 		sprite.pause()
 		
 		# pause sprite so jump animation is correct by time in air
@@ -189,10 +201,12 @@ func update_animation():
 			sprite.frame = 4
 		else:
 			sprite.frame = 5
+	elif is_attacking:
+		sprite.play("basicAttack")
 	elif velocity.x != 0:
-		sprite.play("walking")
+		sprite.play("walkingWithBasicSword")
 	else:
-		sprite.play("idle")
+		sprite.play("idleWithBasicSword")
 	
 ## Stops the player's physics processing and removes the player
 ## from the scene when their health reaches zero.
