@@ -18,19 +18,6 @@ Insert big yap session
 
 ### Development process 
 We had a hard time agreeing on what to do with branches. We of course had a main branch from the start but we were discussing for a good while that we were gonna have a development branch which we ended up agreeing on. We agreed to only push into development through Pull Requests. We didn't set up repo rules, so at some point main was pushed to instead of development which caused som issues. 
-### Roles
-In this course we are introduced to the Six-Animal Model for better working together as a team. A team is best built by one of each animal in the team. Our team was originaly composed of several duplicates of roles. Like we had 2 bears, 2 wolfs and 2 owls we solved this by assigning roles based on the secondary animial if possible and what roles people was willing to take.
-
-#### **Given roles**
-- lucasjk - Bear
-- idaclo - Cat
-- chrhenr - Wolf
-- chridamm - Rabbit
-- andrecme - Puppy
-- ifeoluao - Owl
-
-During the project itself we did go a bit away from the different roles we was given, but also kept some aspect of them. The Wolf and Bear did  lot of the leading of the group and starting the meetings as needed and contacting the group. We also shared a lot of the minor taskes like who wrote the meeting summaries or who helped finding bugs and issues.
-
 
 ### Strengths and weaknesses of Godot
 #### pros:
@@ -49,6 +36,20 @@ Using signals can let different components easily work together while limiting c
 #### cons:
 - **Multiple ways to do one thing**
 We found that Godot often provides multiple ways to achieve the same result. Many tasks can be handled either through the built-in UI using nodes, signals and the Inspector, or directly through code using GDScript. While this flexibility can be useful, it sometimes made development confusing, especially when working as a team. Since we had not agreed on a consistent approach beforehand, different team members sometimes implemented similar functionality in different ways. This made it harder to understand how certain parts of the project worked, follow the flow of the code and maintain consistency across the project.
+
+### Roles
+In this course we are introduced to the Six-Animal Model for better working together as a team. A team is best built by one of each animal in the team. Our team was originaly composed of several duplicates of roles. Like we had 2 bears, 2 wolfs and 2 owls we solved this by assigning roles based on the secondary animial if possible and what roles people was willing to take.
+
+#### **Given roles**
+- lucasjk - Bear
+- idaclo - Cat
+- chrhenr - Wolf
+- chridamm - Rabbit
+- andrecme - Puppy
+- ifeoluao - Owl
+
+During the project itself we did go a bit away from the different roles we was given, but also kept some aspect of them. The Wolf and Bear did  lot of the leading of the group and starting the meetings as needed and contacting the group. We also shared a lot of the minor taskes like who wrote the meeting summaries or who helped finding bugs and issues.
+
 
 ### How you controlled process and communication systems during development
 Our main communication system was through the discord platform. We made a private server where we had different messaging channels dedicated to different themes. ![Picture of our discord server with the meeting messaging chat selected](discord_server.png). This worked very well as we were all accustomed to how discord worked and we could easily give everyone permissions to make channels as needed. We would also be notified as we had the application on when using our computers and some on phone.
