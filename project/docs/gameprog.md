@@ -18,27 +18,18 @@ Insert big yap session
 
 ### Development process 
 
-**One of the things we discussed before development was main/dev branch.** We agreed to have a Development branch so that Main could be a stable and "test ready" version of our game. We agreed to only merge into Main through Development, and merge into Development through Pull Requests, which was mostly followed. We didn't set up repo rules, so at some point:
-- Main was pushed to instead of Development by accident which caused some merge conflict issues.
-- Some pushed directly to Development.
-
-To avoid this, we could have: [restricted main](#restrict-main) and [restricted development](#restrict-development)
-
 #### GDD
 The GDD document proved to be very useful as an initial planning tool which is also how we used it.  In the very first meetings we went over ideas and brainstormed them to fill out the GDD as asked of us. This turned out to be very useful as it gave us a clearer vision of what we wanted to develop, where to start and who wanted to work on what. It taught us the importance of having a planning phase that included a structured vision document to help ferment our ideas into something that could stick. Without it or the ideas being written down structurally and assigning interest I would imagine a lot more chaos where the vision would be a mix of ideas and the development process being less structured as a whole.
 
-#### Restrict Main
-##### Restrict Main
-To make sure main never is ahead of development. This would stop anyone from merging into main by accident.
+**main/dev branch:** One of the things we discussed before development was main/dev branch. We agreed to have a Development branch so that Main could be a stable and "test ready" version of our game. We agreed to only merge into Main through Development, and merge into Development through Pull Requests, which was mostly followed. We didn't set up repo rules, so at some point Main was pushed to instead of Development. This didn't cause any major issues. It did cause a merge conflict between main and development that took maximum one hour of our time to fix. At some point Development was directly pushed into. This didn't cause any issues, but it did make not reviewed and potentially not runnable code get into Development. To avoid this, we could have restricted main to make sure main never is ahead of development. This would stop anyone from merging into main by accident:
 - Enable branch protection rules:
   - Require a pull request before merging.
   - Require approvals.
   - Block force pushes.
   - Restrict deletions.
-- Restrict to PRs only from Development with GitHub action workflow.
-
-##### Restrict Development
-To make sure development is properly reviewed and running. At some point someone has worked directly on Development which could have caused Development to be unstable. This luckily didn't happen. To stop that we could have:
+- Restrict to PRs only from Development with GitHub action workflow. 
+ 
+And also restricted development to make sure development is properly reviewed and running. At some point someone has worked directly on Development which could have caused Development to be unstable. To stop that we could have:
 - Enable branch protection rules:
   - Require a pull request before merging.
   - Require approvals (optional).
@@ -46,29 +37,20 @@ To make sure development is properly reviewed and running. At some point someone
   - Restrict deletions.
 
 
-**We also discussed commit strategy before development.** See [commit strategy](#version-control). This has been great for Pull Requests and understanding code between each other. A few times commits have been made not following the strategy, which can make some commits unclear in what has happened. To stop this we could have [enforced the strategy.](#commit-conventions)
-
-##### Commit conventions
+**Commit strategy:** We also discussed commit strategy before development. See [commit strategy](#version-control). This has been great for Pull Requests and understanding code between each other. A few times commits have been made not following the strategy, which can make some commits unclear in what has happened. To stop this we could have enforced the commit conventions:
 - Regex check on format of commit messages (e.g. that every message must be formatted like docs/feat/etc(<FILE>): <message>
 
-We are lucky that no major issues happened through our development. We should have discussed more before starting so everyone would be on the same page. And some of the stuff we discussed should have been enforced somehow. 
-
+**Reviewing pull requests:** We agreed that whenever reviewing a pull request, we have to check that it's running and running without errors. This has mostly been done but in a few cases this has been forgotten, leading to errors getting into the Development branch. To stop this we could have used a CI/CD:
 ##### CI/CD
 Automated checks to maintain code and commit quality and consistency.
 - Auto testing
 - Auto formatting of script files
 
 
-
-We haven't really needed this as we have mostly followed our [commit strategy](#version-control). There have been cases however where code with errors have been merged, which caused minor time setback.
-
-##### Branching
-See [Branch strategy](#branch-strategy). We have been doing branching differently, this didn't lead to any impactful issues in any way, only inconsistencies. Though before starting we could have discussed:
+**Branching:** One of the things we actually didn't discuss before starting was branching. See [Branch strategy](#branch-strategy). We have been doing branching differently, this didn't lead to any impactful issues in any way, only inconsistencies. Though before starting we could have discussed it to put everyone on the same page and make it consistent between everyone. Some things we should have discussed:
 - Branch creating (From backlog Issue or general theme like "wolf-enemy")
 - One or multiple issues per branch
 - Make Development default branch so that any branches made have Development as the default instead of Main
-
-This would put everyone on the same page and make it consistent between everyone.
 
 
 ### Strengths and weaknesses of Godot
