@@ -17,19 +17,34 @@
 Insert big yap session
 
 ### Development process 
-We had a hard time agreeing on what to do with branches. We of course had a main branch from the start but we were discussing for a good while that we were gonna have a development branch which we ended up agreeing on. We agreed to only push into development through Pull Requests. We didn't set up repo rules, so at some point main was pushed to instead of development which caused some issues. This taught us that we, before starting coding, should have set up repo rules for example like:
-#### Restrict main:
+We had a hard time agreeing on what to do with branches. We of course had a main branch from the start but we were discussing for a good while that we were gonna have a development branch which we ended up agreeing on. We agreed to only push into Development through Pull Requests. We didn't set up repo rules, so at some point Main was pushed to instead of Development which caused some issues. This taught us that, before starting coding/developing, we should have discussed or done this:
+#### Restrict Main
+To make sure main never is ahead of development. This would stop anyone from merging into main by accident.
+- Enable branch protection rules:
+  - Require a pull request before merging.
+  - Require approvals.
+  - Block force pushes.
+  - Restrict deletions.
+- Restrict to PRs only from Development with GitHub action workflow.
+#### Restrict Development
+To make sure development is properly reviewed and running. At some point someone has worked directly on Development which could have caused Development to be unstable. This luckily didn't happen. To stop that we could have:
 - Enable branch protection rules:
   - Require a pull request before merging.
   - Require approvals (optional).
   - Block force pushes.
   - Restrict deletions.
-- Restrict to PRs only from Development with GitHub action workflow.
-This would make sure main never is ahead of development
+#### CI/CD
+Automated checks to maintain code and commit quality and consistency.
+- Auto testing
+- Auto formatting of script files
+- Regex check on format of commit messages (eg. that every message must be formated like docs/feat/etc(<FILE>): <message>
+#### Branching
+See [Branch strategy](#branch-strategy). We have been doing branching differently, this didn't lead to any impactful issues in any way. Though before starting we could have discussed:
+- Branch creating (From backlog Issue or general theme like "wolf-enemy")
+- One or multiple issues per branch
+- Make Development default branch so that any branches made have Development as the default instead of Main
 
-- potentially a pipeline, like auto testing, or auto formating of script files
-- regex check on format of commit messages (eg. that every message must be formated like docs/feat/etc(<FILE>): <message>
-- should have made more clear conventions on how to do it (eg. do we always merge to dev? 1 or many issues per branch?)
+
 
 ### Strengths and weaknesses of Godot
 #### pros:
@@ -77,7 +92,7 @@ We had meetings every monday at 14:00 where we discussed our progress on the tas
 #### Ticket tracking
 We've used Github's own "Projects" to make an Issue Board. The Issue Board contains five sections: Backlog (issues that we want to complete in our game), Ready to worked on, In progress, In review, Done.
 
-#### Branching
+#### Branch strategy
 Our main is a stable version that we sometimes push development into. Development branch is where we have actively merged our work into when finished. Branching from development we've done two different ways. First way was making branches from issues and closed the issue-branch after merging into development / finishing the issue. The second way was creating a branch and name it after a theme, for example "enemy-wolf", and then whenever an issue has been completed through that branch, we've written "closes issue #x" in commit messages. For the merge to be accepted someone else has to review the pull request by viewing the new code and also running it on their own machine to ensure it works.
 
 #### Version control
