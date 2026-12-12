@@ -25,7 +25,7 @@ Insert big yap session
 To avoid this, we could have: [restricted main](#restrict-main) and [restricted development](#restrict-development)
 
 #### GDD
-The GDD document proved to be very useful as an initial planning tool which is also how we used it.  In the very first meetings we went over ideas and brainstormed them to fill out the GDD as asked of us. This turned out to be very useful as it gave us a clearer vision of what we wanted to develop, where to start and who wanted to work on what. It taught us the importance of having a planning phase that included a structured vision document to help ferment our ideas into something that could stick. Without it or the ideas being written down structurally and assigning interest I would imagine a lot more chaos where the vision would be a mix of ideas and less structure during the development process as a whole.
+The GDD document proved to be very useful as an initial planning tool which is also how we used it.  In the very first meetings we went over ideas and brainstormed them to fill out the GDD as asked of us. This turned out to be very useful as it gave us a clearer vision of what we wanted to develop, where to start and who wanted to work on what. It taught us the importance of having a planning phase that included a structured vision document to help ferment our ideas into something that could stick. Without it or the ideas being written down structurally and assigning interest I would imagine a lot more chaos where the vision would be a mix of ideas and the development process being less structured as a whole.
 
 #### Restrict Main
 ##### Restrict Main
