@@ -17,7 +17,12 @@
 Insert big yap session
 
 ### Development process 
-We had a hard time agreeing on what to do with branches. We of course had a main branch from the start but we were discussing for a good while that we were gonna have a development branch which we ended up agreeing on. We agreed to only push into Development through Pull Requests. We didn't set up repo rules, so at some point Main was pushed to instead of Development which caused some issues. This taught us that, before starting coding/developing, we should have discussed or done this:
+We had a hard time agreeing on what to do with branches. We of course had a Main branch from the start but we were discussing for a short time that we were gonna have a Development branch which we ended up agreeing on so that Main could be a stable version of our game.  We agreed to only merge into Main through Development. And merge into Development through Pull Requests, this was mostly followed. We didn't set up repo rules, so at some point:
+- Main was pushed to instead of Development by accident which caused some merge conflict issues.
+- Some pushed directly to Development.
+
+We are lucky that no major issues happened through our development. We should have discussed more before starting so everyone would be on the same page. And some of the stuff we discussed should have been enforced somehow. Below are some things we could/should have enforced/discussed more:
+
 #### Restrict Main
 To make sure main never is ahead of development. This would stop anyone from merging into main by accident.
 - Enable branch protection rules:
@@ -26,6 +31,7 @@ To make sure main never is ahead of development. This would stop anyone from mer
   - Block force pushes.
   - Restrict deletions.
 - Restrict to PRs only from Development with GitHub action workflow.
+
 #### Restrict Development
 To make sure development is properly reviewed and running. At some point someone has worked directly on Development which could have caused Development to be unstable. This luckily didn't happen. To stop that we could have:
 - Enable branch protection rules:
@@ -33,17 +39,20 @@ To make sure development is properly reviewed and running. At some point someone
   - Require approvals (optional).
   - Block force pushes.
   - Restrict deletions.
+ 
 #### CI/CD
 Automated checks to maintain code and commit quality and consistency.
 - Auto testing
 - Auto formatting of script files
 - Regex check on format of commit messages (eg. that every message must be formated like docs/feat/etc(<FILE>): <message>
+
 #### Branching
 See [Branch strategy](#branch-strategy). We have been doing branching differently, this didn't lead to any impactful issues in any way. Though before starting we could have discussed:
 - Branch creating (From backlog Issue or general theme like "wolf-enemy")
 - One or multiple issues per branch
 - Make Development default branch so that any branches made have Development as the default instead of Main
 
+This would put everyone on the same page and make it consistent between everyone.
 
 
 ### Strengths and weaknesses of Godot
