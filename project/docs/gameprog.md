@@ -44,7 +44,9 @@ To make sure development is properly reviewed and running. At some point someone
 Automated checks to maintain code and commit quality and consistency.
 - Auto testing
 - Auto formatting of script files
-- Regex check on format of commit messages (eg. that every message must be formated like docs/feat/etc(<FILE>): <message>
+- Regex check on format of commit messages (e.g. that every message must be formatted like docs/feat/etc(<FILE>): <message>
+
+We haven't really needed this as we have mostly followed our [commit strategy](#version-control). There have been cases however where code with errors have been merged, which caused minor time setback.
 
 #### Branching
 See [Branch strategy](#branch-strategy). We have been doing branching differently, this didn't lead to any impactful issues in any way. Though before starting we could have discussed:
