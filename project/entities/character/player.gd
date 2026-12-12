@@ -149,7 +149,7 @@ func _physics_process(delta: float):
 		jump()
 
 	if Input.is_action_just_pressed("dash"):
-		dash(Vector2(input_h_dir, 0))
+		dash(directional_dash.get_dash_direction() if directional_dash else Vector2(input_h_dir, 0))
 
 
 	var target_velocity = input_h_dir * speed
