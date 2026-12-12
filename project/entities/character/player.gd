@@ -81,7 +81,8 @@ func _process(delta: float) -> void:
 		attack2()
 	dash_cd = max(dash_cd - delta, 0.0)
 	if input_h_dir != 0:
-		sprite.flip_h = input_h_dir != 1
+		facingDirection = int(sign(input_h_dir))
+		sprite.flip_h = facingDirection == -1
 	if test_powerup:
 		_test_powerup()
 
@@ -100,9 +101,6 @@ func dash(dash_dir: Vector2) -> void:
 	
 func gravity() -> float:
 	var base_gravity = jump_gravity if velocity.y < 0.0 else fall_gravity
-	if input_h_dir != 0:
-		facingDirection = int(sign(input_h_dir))
-		sprite.flip_h = facingDirection == -1
 	return base_gravity
 
 var is_attacking: bool = false
