@@ -100,6 +100,8 @@ func dash(dash_dir: Vector2) -> void:
 	
 func gravity() -> float:
 	var base_gravity = jump_gravity if velocity.y < 0.0 else fall_gravity
+	if !Input.is_action_pressed("jump"): # if jump is release, fall faster
+		return 2 * base_gravity
 	if input_h_dir != 0:
 		facingDirection = int(sign(input_h_dir))
 		sprite.flip_h = facingDirection == -1
