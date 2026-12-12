@@ -43,7 +43,7 @@ var facingDirection: int = 1
 
 @export var sprite : AnimatedSprite2D
 
-@export var coyote_time = 0.05
+@export var coyote_time = 0.1
 var coyote_timer = 0.0
 
 
