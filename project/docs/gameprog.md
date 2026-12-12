@@ -42,7 +42,7 @@ To make sure development is properly reviewed and running. At some point someone
   - Restrict deletions.
 
 
-**We also discussed commit strategy before development.** See [commit strategy](#version-control).
+**We also discussed commit strategy before development.** See [commit strategy](#version-control). This has been great for Pull Requests and understanding code between each other. A few times commits have been made not following the strategy, which can make some commits unclear in what has happened. To stop this we could have [enforced the strategy.](#commit-conventions)
 
 ##### Commit conventions
 - Regex check on format of commit messages (e.g. that every message must be formatted like docs/feat/etc(<FILE>): <message>
