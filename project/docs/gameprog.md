@@ -74,6 +74,13 @@ We found that Godot often provides multiple ways to achieve the same result. Man
 ### Roles
 In this course we are introduced to the Six-Animal Model for better working together as a team. A team is best built by one of each animal in the team. Our team was originaly composed of several duplicates of roles. Like we had 2 bears, 2 wolfs and 2 owls we solved this by assigning roles based on the secondary animial if possible and what roles people was willing to take.
 
+- **Bear (leader):** holds the vision for the project and starts the conversation when nobody else does
+- **Wolf (manager):** keeps the group balanced, makes sure everyone gets to contribute
+- **Owl (Processor):** keeps the group on track by taking notes, watching the schedule and making lists
+- **Cat (Cynic):** finds the flaws and possible roadblocks in an idea early, so they can be fixed
+- **Rabbit (Facilitator):** notices what is missing, volunteers to get it, and makes sure the group has what it needs to work
+- **Puppy (Enthusiast):** supports and builds on ideas, and helps find solutions to problems the cat points out
+
 #### **Given roles**
 - lucasjk - Bear
 - idaclo - Cat
@@ -84,6 +91,9 @@ In this course we are introduced to the Six-Animal Model for better working toge
 
 During the project itself we did go a bit away from the different roles we was given, but also kept some aspect of them. The Wolf and Bear did  lot of the leading of the group and starting the meetings as needed and contacting the group. We also shared a lot of the minor taskes like who wrote the meeting summaries or who helped finding bugs and issues.
 
+The Cat, Rabbit, Puppy and Owl roles faded away quickly, and everyone ended up taking part in the tasks that were originally tied to those roles. The main reason is probably that we were new to the model, and it was hard to remember to follow our roles consistently throughout the semester. In addition, most other courses do not use this model. Responsibility is usually divided equally, so any member can contribute to any part of the work, and we naturally fell back into that way of working. 
+
+Looking back, we did not experience all the benefits of the model, but the parts we did use were useful. The Bear and Wolf roles in particular were important for getting the project to where it is now. The biggest challenge was that many of the roles did not come naturally to the people assigned to them, partly because several of us were given our secondary animal. As a result, those roles faded over time. In a future project, we could make it a habit to briefly go through each role at the start of every meeting, so everyone is reminded of their responsibilities.
 
 ### How you controlled process and communication systems during development
 Our main communication system was through the discord platform. We made a private server where we had different messaging channels dedicated to different themes. ![Picture of our discord server with the meeting messaging chat selected](discord_server.png). This worked very well as we were all accustomed to how discord worked and we could easily give everyone permissions to make channels as needed. We would also be notified as we had the application on when using our computers and some on phone.
