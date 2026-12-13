@@ -70,6 +70,7 @@ func _ready() -> void:
 	health.state = state
 	health.died.connect(_on_died)
 	hitbox1.monitoring = false
+	hitbox1.emit_on_hit = true #tracks if attack1 actually hits a hurtbox, if so, emit_on_hit signal is emitted
 	hitbox2.monitoring = false
 	$HurtboxComponent.apply_knockback.connect(_knockback)
 

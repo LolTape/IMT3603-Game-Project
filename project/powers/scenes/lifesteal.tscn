@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cqwocq03mcjor"]
+
+[ext_resource type="Script" uid="uid://cjeyhw4w5j5mv" path="res://powers/scripts/lifesteal.gd" id="1_p8tad"]
+
+[node name="Lifesteal" type="Node" unique_id=388785226]
+script = ExtResource("1_p8tad")
+metadata/_custom_type_script = "uid://30uqepvbd8ib"

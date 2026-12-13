@@ -3,8 +3,8 @@ extends Node2D
 
 @onready var vision_ray: RayCast2D = $Vision_Ray
 
-var fov_degrees: float = 90.0
-var vision_length: float = 250.0
+@export var fov_degrees: float = 90.0
+@export var vision_length: float = 250.0
 
 
 func in_vision(target: Node2D, facingDirection: int) -> bool:
