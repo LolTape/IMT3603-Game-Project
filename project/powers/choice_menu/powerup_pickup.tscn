@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://ba16wjxmrm152"]
 
 [ext_resource type="Script" uid="uid://bncdwwnt1slg5" path="res://powers/choice_menu/powerup_pickup.gd" id="1_q5jao"]
+[ext_resource type="Script" uid="uid://cnsa6gi0cfrf4" path="res://powers/resources/powerup_description.gd" id="2_h8eun"]
 [ext_resource type="PackedScene" uid="uid://cs0f2nighwafy" path="res://powers/choice_menu/powerup_choice_menu.tscn" id="2_syjqy"]
+[ext_resource type="Resource" uid="uid://dbybmnw5ue2eq" path="res://powers/resources/powerup_description/directional_dash.tres" id="3_uqr1u"]
+[ext_resource type="Resource" uid="uid://bewdcsvoeuvia" path="res://powers/resources/powerup_description/invincibility_dash.tres" id="4_ubvms"]
+[ext_resource type="Resource" uid="uid://cxw0kiunk8yrq" path="res://powers/resources/powerup_description/placeholder.tres" id="5_cqqs0"]
 
 [node name="PowerupPickup" type="Area2D" unique_id=849957083]
 script = ExtResource("1_q5jao")
+pool = Array[ExtResource("2_h8eun")]([ExtResource("3_uqr1u"), ExtResource("4_ubvms"), ExtResource("5_cqqs0")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=721479201]
 
