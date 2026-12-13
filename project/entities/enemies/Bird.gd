@@ -167,6 +167,7 @@ func _physics_process(delta: float) -> void:
 func _on_died() -> void:
 	state.set_state(StateComponent.State.DEAD, INT64_MAX)
 	set_physics_process(false)
+	hitBox.monitoring = false
 	hide()
 	animation.stop()
 	death_sound.play()
