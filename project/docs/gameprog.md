@@ -104,6 +104,55 @@ We had meetings every monday at 14:00 where we discussed our progress on the tas
 
  Previously during our meetings when we shared progress we also shared our screens to show what we have accomplished. Discord let us do it in 30 fps+ and and downgrade to show clearer text if needed. Teams however was 1-3 fps which made it very hard to show the work that we had done such as animation and gameplay features live. We also noticed teams had worse noise supression which made or team more prone to mute, and only unmute to talk. This made it a more consious decision to talk, instead of letting the discussions flow more naturally. Teams was also slower to load and some team members used linux, which u couldn't install teams on which made the meetings usually starting more late than if on discord. Our choice to keep using discord for other communication came from our experience with teams chatting being nonintuitive, with each channel on teams having it's own file location making it messy to find files, that we found teams notifications more intrusive and that the majority still used discord more actively. It proved it more worth to relay the information being shared on discord, rather than moving platform completely as it was more effecient for us than dealing with the problems teams came with. Towards the end of the semester we all got access to discord again.
 
+### File structure
+For the file structure our actual Godot project lives in the ```project/``` folder. Our ```README.md``` and ```GDD.md``` are in the root of the IMT3603-Game-Project folder. 
+
+#### Folders
+| Folder | Purpose |
+|---|---|
+| `assets/` | Art, audio and fonts: backgrounds, sprites, tilesets, sounds and fonts. |
+| `components/` | Reusable building blocks attached to entities, such as health, hitboxes/hurtboxes, state and power-up handling. |
+| `docs/` | Documentation, the gameprog.md and username.md files. |
+| `entities/` | The player character and the enemies. |
+| `hazards/` | Things that damage the player, such as spikes. |
+| `levels/` | The game's levels, plus a shared `level.gd` script. `tutorial/` contains hint zones that show tips to the player. |
+| `powers/` | The power-up system. |
+| `scenes/` / `scripts/` | Collectibles such as coins, and the coin counter. |
+| `ui/` | Menus and on-screen interface: title screen, HUD, pause menu, settings and game over screen. |
+
+#### Shortend version of the file structure
+```
+IMT3603-Game-Project/
+├── project/
+│   ├── .godot/
+│   ├── assets/
+│   ├── components/
+│   ├── entities/
+│   ├── hazards/
+│   ├── levels/
+│   ├── powers/
+│   ├── scenes/
+│   ├── scripts/
+│   ├── ui/
+│   │   
+│   ├── .editorconfig
+│   ├── .gitattributes
+│   ├── .gitignore
+│   ├── basicPlatform.tscn
+│   ├── camera_2d.gd
+│   ├── export_presets.cfg
+│   ├── game_over.tscn
+│   ├── game.tscn
+│   ├── main.gd
+│   ├── project.godot
+│   ├── Signals.gd
+│   └── sprite_2d.gd
+├── .gitattributes
+├── .gitignore
+├── GDD.md
+└── README.md
+```
+
 ### Use of version control systems (ticket tracking, branching, version control)
 
 #### Ticket tracking
