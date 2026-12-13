@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ci7t6dj8htjot" path="res://entities/enemies/Wolf.tscn" id="10_p32dc"]
 [ext_resource type="PackedScene" uid="uid://bjflk3ifhf86x" path="res://scenes/coin.tscn" id="11_7yr5k"]
 [ext_resource type="Texture2D" uid="uid://cpnoy4p10pm7c" path="res://assets/sprites/door.png" id="12_3urbp"]
+[ext_resource type="PackedScene" uid="uid://dpbdqrtd0cfh3" path="res://levels/tutorial/hint_zone.tscn" id="13_1t5s0"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gkdic"]
 distance = -3.0
@@ -221,7 +222,7 @@ rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1006505032]
-position = Vector2(5, -73)
+position = Vector2(6537, -456)
 
 [node name="Exit" type="Area2D" parent="." unique_id=984132884]
 position = Vector2(721, -199)
@@ -478,3 +479,9 @@ shape = SubResource("RectangleShape2D_1t5s0")
 position = Vector2(0.9999924, 6.000004)
 scale = Vector2(0.039791677, 0.03166664)
 texture = ExtResource("12_3urbp")
+
+[node name="HintZone" parent="." unique_id=1815740573 instance=ExtResource("13_1t5s0")]
+position = Vector2(6432, -552)
+hint_text = "You Won!!!
+This is the last level of our game
+Valhalla Awaits"
