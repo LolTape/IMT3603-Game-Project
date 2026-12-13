@@ -7,8 +7,9 @@
 [ext_resource type="Script" uid="uid://ckghf7s2cwfre" path="res://components/hurtbox_component.gd" id="3_bychn"]
 [ext_resource type="Texture2D" uid="uid://dj1yluw0baxa0" path="res://assets/sprites/animation/wolfAnimation/wolfGray001Walking.png" id="4_jgsyt"]
 [ext_resource type="Script" uid="uid://bebbiqbxsmp3h" path="res://components/hitbox_component.gd" id="4_l24s3"]
-[ext_resource type="AudioStream" uid="uid://cfsjv1kdc3cet" path="res://assets/sound/Alpha_wolf_meme.mp3" id="6_nfqgw"]
 [ext_resource type="PackedScene" uid="uid://80xd1laqjcwm" path="res://components/Vision_Component.tscn" id="7_nfqgw"]
+[ext_resource type="Script" uid="uid://btloy5hsb6xpi" path="res://components/state_component.gd" id="10_jgsyt"]
+[ext_resource type="AudioStream" uid="uid://dmhq8mh82y2wb" path="res://assets/sound/Wolf_death.ogg" id="8_q1uxp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xyt11"]
 atlas = ExtResource("2_q1uxp")
@@ -186,7 +187,7 @@ size = Vector2(640, 298)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u40oc"]
 size = Vector2(27.5, 25)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1752258715]
+[node name="CharacterBody2D3" type="CharacterBody2D" unique_id=1752258715]
 collision_layer = 4
 script = ExtResource("1_l24s3")
 vision_length = 100.0
@@ -201,8 +202,9 @@ animation = &"wolfAttack"
 position = Vector2(-1, 2.6325)
 shape = SubResource("RectangleShape2D_4hwu2")
 
-[node name="HealthComponent" type="Node" parent="." unique_id=1060687916]
+[node name="HealthComponent" type="Node" parent="." unique_id=1060687916 node_paths=PackedStringArray("state")]
 script = ExtResource("2_hp7qb")
+state = NodePath("../StateComponent")
 metadata/_custom_type_script = "uid://go64xmw3tbop"
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=1914460565 node_paths=PackedStringArray("health_component")]
@@ -230,7 +232,7 @@ position = Vector2(1.2350006, 1.435)
 shape = SubResource("RectangleShape2D_gjwaw")
 
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=1288342708]
-stream = ExtResource("6_nfqgw")
+stream = ExtResource("8_q1uxp")
 pitch_scale = 1.6
 
 [node name="Edge_Detection" type="RayCast2D" parent="." unique_id=862023209]
@@ -256,3 +258,7 @@ metadata/_custom_type_script = "uid://bebbiqbxsmp3h"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent2" unique_id=1714652435]
 position = Vector2(-7.75, 3)
 shape = SubResource("RectangleShape2D_u40oc")
+
+[node name="StateComponent" type="Node" parent="." unique_id=572113969]
+script = ExtResource("10_jgsyt")
+metadata/_custom_type_script = "uid://btloy5hsb6xpi"

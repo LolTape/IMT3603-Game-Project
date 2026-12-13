@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://djj8p78qjaohh"]
 
 [ext_resource type="Script" uid="uid://biqmsiq1vvwua" path="res://ui/game_over_screen.gd" id="1_lqr8p"]
-[ext_resource type="AudioStream" uid="uid://cfsjv1kdc3cet" path="res://assets/sound/Alpha_wolf_meme.mp3" id="2_0ccdq"]
+[ext_resource type="AudioStream" uid="uid://okg74hllgqfl" path="res://assets/sound/you-died.mp3" id="2_e20le"]
 [ext_resource type="FontFile" uid="uid://cjc8574gq2vnm" path="res://assets/font/Metamorphous-Regular.ttf" id="7_hu0b6"]
 
 [node name="GameOverScreen" type="CanvasLayer" unique_id=1454848845]
@@ -11,7 +11,7 @@ script = ExtResource("1_lqr8p")
 
 [node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=1923710541]
 process_mode = 3
-stream = ExtResource("2_0ccdq")
+stream = ExtResource("2_e20le")
 
 [node name="Background" type="ColorRect" parent="." unique_id=150006131]
 process_mode = 3

@@ -48,7 +48,6 @@ var coyote_timer = 0.0
 
 
 @onready var powers: Node = $PowerupComponent/Powers
-var directional_dash: Node = null
 @export var test_powerup: PowerUp
 
 func equip(powerup: PowerUp) -> void:
@@ -71,6 +70,7 @@ func _ready() -> void:
 	health.state = state
 	health.died.connect(_on_died)
 	hitbox1.monitoring = false
+	hitbox1.emit_on_hit = true #tracks if attack1 actually hits a hurtbox, if so, emit_on_hit signal is emitted
 	hitbox2.monitoring = false
 	$HurtboxComponent.apply_knockback.connect(_knockback)
 
@@ -104,6 +104,8 @@ func update_hitbox_direction() -> void:
 func jump():
 	if coyote_timer > 0.0:
 		velocity.y += jump_velocity
+
+var dash_direction: Callable = func(): return Vector2(input_h_dir, 0)
 
 func dash(dash_dir: Vector2) -> void: 
 	if !state.can_dash() || dash_cd: # if still on cooldown, don't dash
@@ -174,7 +176,7 @@ func _physics_process(delta: float):
 		jump()
 
 	if Input.is_action_just_pressed("dash"):
-		dash(directional_dash.get_dash_direction() if directional_dash else Vector2(input_h_dir, 0))
+		dash(dash_direction.call())
 
 	var target_velocity = input_h_dir * speed
 	var acceleration = (speed * delta) / time_to_top_speed 

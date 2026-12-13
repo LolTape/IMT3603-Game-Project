@@ -115,3 +115,5 @@ sprite = NodePath("../AnimatedSprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1663261437]
 shape = SubResource("RectangleShape2D_gkdic")
+
+[connection signal="coin_collected" from="." to="." method="_on_coin_collected"]

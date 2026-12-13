@@ -5,6 +5,7 @@ extends Node
 
 @onready var level_container: Node2D = $LevelContainer
 @onready var player: CharacterBody2D = $player
+@onready var hud = $HUD
 
 var current_level: Node = null
 var current_index: int = 0
@@ -28,6 +29,15 @@ func load_level(index: int) -> void:
 	current_index = index
 	current_level = levels[index].instantiate()
 	level_container.add_child(current_level)
+
+	var coins = current_level.get_node_or_null("Coins")
+
+	if coins:
+		print("found coins")
+		for coin in coins.get_children():
+			print("coin: ", coin)
+			if coin.has_signal("coin_collected"):
+				coin.coin_collected.connect(hud._on_coin_coin_collected)
 
 	# Move the player to the level's spawn point.
 	var spawn := current_level.get_node_or_null("PlayerSpawn") as Marker2D
