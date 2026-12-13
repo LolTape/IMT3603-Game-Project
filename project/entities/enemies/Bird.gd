@@ -166,6 +166,7 @@ func _physics_process(delta: float) -> void:
 ## from the scene when their health reaches zero.
 func _on_died() -> void:
 	set_physics_process(false)
+	hitBox.monitoring = false
 	animation.stop()
 	death_sound.play()
 	await death_sound.finished

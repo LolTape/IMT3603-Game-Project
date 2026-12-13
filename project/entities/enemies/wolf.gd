@@ -21,6 +21,7 @@ extends CharacterBody2D
 @onready var health: HealthComponent = $HealthComponent
 
 @onready var biteHitBox: HitboxComponent = $HitboxComponent
+@onready var wolfHitBox: HitboxComponent = $HitboxComponen2
 
 # Gets vision 
 @onready var vision: Node2D = $VisionComponent
@@ -186,6 +187,8 @@ func _in_attack_range():
 ## from the scene when their health reaches zero.
 func _on_died() -> void:
 	set_physics_process(false)
+	biteHitBox.monitoring = false
+	wolfHitBox.monitoring = false
 	death_sound.play()
 	await death_sound.finished
 	queue_free()
