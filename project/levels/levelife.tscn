@@ -566,8 +566,7 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="HintZone" parent="." unique_id=1815740573 instance=ExtResource("13_b1mwe")]
-position = Vector2(-5, -242)
+position = Vector2(-5, -196)
 hint_text = "Press E to interact with the powerup.
-
 Arrow keys to navigate and spacebar to select
 "
