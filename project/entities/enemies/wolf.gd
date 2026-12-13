@@ -21,7 +21,7 @@ extends CharacterBody2D
 @onready var health: HealthComponent = $HealthComponent
 @onready var state: StateComponent = $StateComponent
 @onready var biteHitBox: HitboxComponent = $HitboxComponent
-@onready var wolfHitBox: HitboxComponent = $HitboxComponen2
+@onready var wolfHitBox: HitboxComponent = $HitboxComponent2
 
 # Gets vision 
 @onready var vision: Node2D = $VisionComponent
