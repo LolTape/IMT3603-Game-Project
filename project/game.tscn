@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ccr716jhj5jn3" path="res://main.gd" id="1_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://bdeje8gd04512" path="res://levels/level_0.tscn" id="2_215e1"]
 [ext_resource type="PackedScene" uid="uid://dgcyvd4stwh4j" path="res://levels/level_1.tscn" id="2_vef74"]
-[ext_resource type="PackedScene" uid="uid://boeel5o3hadjx" path="res://levels/level_2.tscn" id="4_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://bqmwtfvv52frr" path="res://levels/level_CCC.tscn" id="4_lc2xo"]
 [ext_resource type="PackedScene" uid="uid://drtdkrrxice2n" path="res://levels/level_3.tscn" id="5_215e1"]
 [ext_resource type="AudioStream" uid="uid://b8bpna6lgh2en" path="res://assets/sound/Sword_sound1.mp3" id="7_215e1"]
 [ext_resource type="Script" uid="uid://d22up4yejjfqu" path="res://camera_2d.gd" id="7_vef74"]
