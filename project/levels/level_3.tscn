@@ -127,8 +127,6 @@ sources/0 = SubResource("TileSetAtlasSource_eow3j")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ofchu"]
 size = Vector2(13, 19)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7njxb"]
-
 [node name="Level3" type="Node2D" unique_id=1867159924]
 script = ExtResource("1_wj73x")
 
@@ -215,13 +213,6 @@ position = Vector2(2032, -397)
 [node name="Spike5" parent="." unique_id=201977004 instance=ExtResource("9_46211")]
 position = Vector2(2061, -397)
 
-[node name="Coin" parent="." unique_id=2101730110 instance=ExtResource("11_wj73x")]
-position = Vector2(1139, -676)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1151095972]
-position = Vector2(663.0933, -105.900406)
-shape = SubResource("WorldBoundaryShape2D_7njxb")
-
 [node name="Coins" type="Node" parent="." unique_id=1670360959]
 
 [node name="Coin2" parent="Coins" unique_id=2134717035 instance=ExtResource("11_wj73x")]
@@ -253,3 +244,58 @@ position = Vector2(2159, -550)
 
 [node name="Coin11" parent="Coins" unique_id=1528061371 instance=ExtResource("11_wj73x")]
 position = Vector2(2175, -550)
+
+[node name="Coin12" parent="Coins" unique_id=2101730110 instance=ExtResource("11_wj73x")]
+position = Vector2(350, -611)
+
+[node name="Coin13" parent="Coins" unique_id=1393043914 instance=ExtResource("11_wj73x")]
+position = Vector2(367, -623)
+
+[node name="Coin14" parent="Coins" unique_id=112050670 instance=ExtResource("11_wj73x")]
+position = Vector2(385, -632)
+
+[node name="Coin15" parent="Coins" unique_id=351844144 instance=ExtResource("11_wj73x")]
+position = Vector2(77, -570)
+
+[node name="Coin16" parent="Coins" unique_id=150494769 instance=ExtResource("11_wj73x")]
+position = Vector2(94, -582)
+
+[node name="Coin17" parent="Coins" unique_id=1945322993 instance=ExtResource("11_wj73x")]
+position = Vector2(112, -591)
+
+[node name="Coin18" parent="Coins" unique_id=133978689 instance=ExtResource("11_wj73x")]
+position = Vector2(1261, -1320)
+
+[node name="Coin19" parent="Coins" unique_id=721901798 instance=ExtResource("11_wj73x")]
+position = Vector2(1278, -1332)
+
+[node name="Coin20" parent="Coins" unique_id=1475836973 instance=ExtResource("11_wj73x")]
+position = Vector2(1296, -1341)
+
+[node name="Coin21" parent="Coins" unique_id=679376281 instance=ExtResource("11_wj73x")]
+position = Vector2(1030, -749)
+
+[node name="Coin" parent="Coins" unique_id=2116641972 instance=ExtResource("11_wj73x")]
+position = Vector2(1139, -676)
+
+[node name="Coin22" parent="Coins" unique_id=1075028213 instance=ExtResource("11_wj73x")]
+position = Vector2(1139, -676)
+
+[node name="Coin23" parent="Coins" unique_id=889181026 instance=ExtResource("11_wj73x")]
+position = Vector2(1510, -706)
+
+[node name="Coin24" parent="Coins" unique_id=711622977 instance=ExtResource("11_wj73x")]
+position = Vector2(1527, -718)
+
+[node name="Coin25" parent="Coins" unique_id=41658012 instance=ExtResource("11_wj73x")]
+position = Vector2(1545, -727)
+
+[node name="Coin26" parent="Coins" unique_id=1631772237 instance=ExtResource("11_wj73x")]
+position = Vector2(1139, -676)
+
+[node name="Coin27" parent="Coins" unique_id=1257356985 instance=ExtResource("11_wj73x")]
+position = Vector2(2504, -606)
+
+[node name="Spike6" parent="." unique_id=1715931526 instance=ExtResource("9_46211")]
+position = Vector2(1332, -213)
+scale = Vector2(174.695, 55.525)
