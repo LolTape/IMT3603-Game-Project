@@ -4,7 +4,7 @@ extends Node2D
 ## Place the spike's origin on the surface it sits on (floor or ceiling).
 
 @export var damage: float = 10.0
-@export var tick_time: float = 0.5
+@export var tick_time: float = 1.0
 
 @onready var hitbox: HitboxComponent = $HitboxComponent
 
