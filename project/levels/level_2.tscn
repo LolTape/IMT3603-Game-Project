@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://boeel5o3hadjx"]
+[gd_scene format=4 uid="uid://ba5hado3473t0"]
 
 [ext_resource type="Script" uid="uid://b21pdkk17hb1r" path="res://levels/level.gd" id="1_dfjjl"]
 [ext_resource type="Texture2D" uid="uid://8vv0df534oyc" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 5.png" id="2_at1ld"]
