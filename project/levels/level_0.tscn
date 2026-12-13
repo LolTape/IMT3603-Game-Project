@@ -251,3 +251,8 @@ actions = Array[String](["dash"])
 [node name="HintZone5" parent="." unique_id=90146354 instance=ExtResource("11_obtcn")]
 position = Vector2(1746, -335)
 hint_text = "Keys in settings, Esc for pause"
+
+[node name="HintZone6" parent="." unique_id=1484642170 instance=ExtResource("11_obtcn")]
+position = Vector2(671, -194)
+hint_text = "Hold S or W for 0.5 seconds to move camera up or down."
+actions = Array[String](["dash"])
