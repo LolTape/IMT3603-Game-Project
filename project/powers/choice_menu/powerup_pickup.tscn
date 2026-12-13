@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://cs0f2nighwafy" path="res://powers/choice_menu/powerup_choice_menu.tscn" id="2_syjqy"]
 [ext_resource type="Resource" uid="uid://dbybmnw5ue2eq" path="res://powers/resources/powerup_description/directional_dash.tres" id="3_uqr1u"]
 [ext_resource type="Resource" uid="uid://bewdcsvoeuvia" path="res://powers/resources/powerup_description/invincibility_dash.tres" id="4_ubvms"]
-[ext_resource type="Resource" uid="uid://cxw0kiunk8yrq" path="res://powers/resources/powerup_description/placeholder.tres" id="5_cqqs0"]
 
 [node name="PowerupPickup" type="Area2D" unique_id=849957083]
 script = ExtResource("1_q5jao")
