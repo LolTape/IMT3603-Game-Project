@@ -144,6 +144,8 @@ sources/0 = SubResource("TileSetAtlasSource_eow3j")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ofchu"]
 size = Vector2(13, 19)
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7njxb"]
+
 [node name="Level3" type="Node2D" unique_id=1867159924]
 script = ExtResource("1_wj73x")
 
@@ -262,3 +264,7 @@ position = Vector2(2159, -550)
 
 [node name="Coin11" parent="." unique_id=1528061371 instance=ExtResource("11_wj73x")]
 position = Vector2(2175, -550)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1151095972]
+position = Vector2(663.0933, -105.900406)
+shape = SubResource("WorldBoundaryShape2D_7njxb")
