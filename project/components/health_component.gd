@@ -43,5 +43,5 @@ func damage(attack_damage: float):
 
 
 	# If no health remains, notifies listeners that the entity has died.
-	if current_health <= 0.0:
+	if current_health <= 0.0 and state and not state.get_state() == state.State.DEAD:
 		died.emit()
