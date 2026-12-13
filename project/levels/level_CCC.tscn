@@ -333,6 +333,15 @@ position = Vector2(0.9999924, 6.000004)
 scale = Vector2(0.039791677, 0.03166664)
 texture = ExtResource("12_3urbp")
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Exit2" unique_id=1364949545]
+position = Vector2(1.5, 2.5)
+shape = SubResource("RectangleShape2D_1t5s0")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Exit2" unique_id=1059868147]
+position = Vector2(0.9999924, 6.000004)
+scale = Vector2(0.039791677, 0.03166664)
+texture = ExtResource("12_3urbp")
+
 [node name="Coins" type="Node" parent="." unique_id=2008812801]
 
 [node name="Coin" parent="Coins" unique_id=2101730110 instance=ExtResource("11_7yr5k")]
@@ -482,36 +491,27 @@ position = Vector2(6394, -1065)
 [node name="Coin28" parent="Coins" unique_id=367622370 instance=ExtResource("11_7yr5k")]
 position = Vector2(4854, -1454)
 
-[node name="Spike3" parent="." unique_id=144790158 instance=ExtResource("9_ke1nf")]
+[node name="Spike7" parent="." unique_id=1892621122 instance=ExtResource("9_ke1nf")]
 position = Vector2(2672.0002, -527)
 scale = Vector2(2.995, 2.995)
 
-[node name="Spike4" parent="." unique_id=1071062582 instance=ExtResource("9_ke1nf")]
+[node name="Spike8" parent="." unique_id=1060879741 instance=ExtResource("9_ke1nf")]
 position = Vector2(4885, -224)
 scale = Vector2(174.695, 55.525)
 attack_damage = 1000.0
 
-[node name="Spike5" parent="." unique_id=499501208 instance=ExtResource("9_ke1nf")]
+[node name="Spike9" parent="." unique_id=2145384623 instance=ExtResource("9_ke1nf")]
 position = Vector2(3400, -429)
 
-[node name="Spike6" parent="." unique_id=890174468 instance=ExtResource("9_ke1nf")]
+[node name="Spike10" parent="." unique_id=531995302 instance=ExtResource("9_ke1nf")]
 position = Vector2(3608, -717)
 
-[node name="Wolf9" parent="." unique_id=11145075 instance=ExtResource("10_p32dc")]
+[node name="Wolf11" parent="." unique_id=536357711 instance=ExtResource("10_p32dc")]
 position = Vector2(3175, -880)
 
-[node name="Exit2" type="Area2D" parent="." unique_id=915626121]
+[node name="Exit3" type="Area2D" parent="." unique_id=1810680898]
 position = Vector2(6649.215, -426.345)
 collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit2" unique_id=1597739110]
-position = Vector2(1.5, 2.5)
-shape = SubResource("RectangleShape2D_1t5s0")
-
-[node name="Sprite2D" type="Sprite2D" parent="Exit2" unique_id=132152405]
-position = Vector2(0.9999924, 6.000004)
-scale = Vector2(0.039791677, 0.03166664)
-texture = ExtResource("12_3urbp")
 
 [node name="HintZone" parent="." unique_id=1815740573 instance=ExtResource("13_1t5s0")]
 position = Vector2(6432, -552)

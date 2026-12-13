@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://hazards/spikes_roof.tscn" id="11_spikes"]
 [ext_resource type="PackedScene" uid="uid://4lxdkhkxnddk" path="res://powers/powerupPickup.tscn" id="12_j1b70"]
 [ext_resource type="PackedScene" path="res://hazards/spikes.tscn" id="12_roof"]
+[ext_resource type="PackedScene" uid="uid://dpbdqrtd0cfh3" path="res://levels/tutorial/hint_zone.tscn" id="13_b1mwe"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gkdic"]
 distance = -3.0
@@ -560,13 +561,13 @@ scale = Vector2(0.039791677, 0.03166664)
 texture = ExtResource("10_door")
 
 [node name="PowerupPickup" parent="." unique_id=914460344 instance=ExtResource("12_j1b70")]
-position = Vector2(79, -86)
+position = Vector2(72, -85)
 collision_layer = 3
 collision_mask = 3
 
-[node name="Label" type="Label" parent="." unique_id=1884498109]
-offset_left = -105.0
-offset_top = -134.0
-offset_right = 252.0
-offset_bottom = -109.0
-text = "Arrow Keys to navigate and Spacebar to select"
+[node name="HintZone" parent="." unique_id=1815740573 instance=ExtResource("13_b1mwe")]
+position = Vector2(-5, -242)
+hint_text = "Press E to interact with the powerup.
+
+Arrow keys to navigate and spacebar to select
+"
