@@ -1,3 +1,0 @@
-extends PowerupComponent
-
-# does nothing

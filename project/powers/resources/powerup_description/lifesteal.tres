@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PowerUp" format=3 uid="uid://b1idpu5577gre"]
+
+[ext_resource type="PackedScene" uid="uid://cqwocq03mcjor" path="res://powers/scenes/lifesteal.tscn" id="1_8gjcw"]
+[ext_resource type="Script" uid="uid://cnsa6gi0cfrf4" path="res://powers/resources/powerup_description.gd" id="1_ncoq2"]
+
+[resource]
+script = ExtResource("1_ncoq2")
+name = "Lifesteal"
+description = "Heal 2.5 health per basic attack"
+powerupScene = ExtResource("1_8gjcw")
+metadata/_custom_type_script = "uid://cnsa6gi0cfrf4"
