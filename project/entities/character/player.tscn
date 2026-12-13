@@ -7,11 +7,11 @@
 [ext_resource type="Script" uid="uid://ckghf7s2cwfre" path="res://components/hurtbox_component.gd" id="3_hmpou"]
 [ext_resource type="Texture2D" uid="uid://cpbgj11i68utr" path="res://assets/sprites/animation/characterAnimation/playerWalking.png" id="4_5n6yr"]
 [ext_resource type="Texture2D" uid="uid://du7lhpoi8o0ws" path="res://assets/sprites/playerWithBasicSword.png" id="4_g7m1y"]
-[ext_resource type="AudioStream" uid="uid://cfsjv1kdc3cet" path="res://assets/sound/Alpha_wolf_meme.mp3" id="5_3ekpe"]
 [ext_resource type="Texture2D" uid="uid://b56fuqdw04nqv" path="res://assets/sprites/animation/characterAnimation/playerJumping.png" id="5_4g463"]
 [ext_resource type="Texture2D" uid="uid://bq7o4rpaf2vyi" path="res://assets/sprites/animation/characterAnimation/playerJumpingWithBasicSword.png" id="6_gcpck"]
 [ext_resource type="Script" uid="uid://bebbiqbxsmp3h" path="res://components/hitbox_component.gd" id="6_rlso7"]
 [ext_resource type="Texture2D" uid="uid://cddhmxkxm8ufg" path="res://assets/sprites/animation/characterAnimation/playerWalkingBasicSword.png" id="8_0xsky"]
+[ext_resource type="AudioStream" uid="uid://okg74hllgqfl" path="res://assets/sound/you-died.mp3" id="11_0xsky"]
 [ext_resource type="Script" uid="uid://btloy5hsb6xpi" path="res://components/state_component.gd" id="12_4g463"]
 [ext_resource type="Script" uid="uid://30uqepvbd8ib" path="res://components/power_up_component.gd" id="13_0xsky"]
 
@@ -364,7 +364,6 @@ jump_height = 100.0
 jump_time_to_peak = 0.6
 jump_time_to_descent = 0.6
 sprite = NodePath("AnimatedSprite2D")
-coyote_time = 0.1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1922631236]
 texture_filter = 1
@@ -393,7 +392,7 @@ position = Vector2(-1.5, 2)
 shape = SubResource("RectangleShape2D_4hwu2")
 
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=911626479]
-stream = ExtResource("5_3ekpe")
+stream = ExtResource("11_0xsky")
 
 [node name="HitboxComponent1" type="Area2D" parent="." unique_id=73874295]
 collision_mask = 64

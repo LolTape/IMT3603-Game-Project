@@ -7,8 +7,8 @@
 [ext_resource type="Script" uid="uid://ckghf7s2cwfre" path="res://components/hurtbox_component.gd" id="3_bychn"]
 [ext_resource type="Texture2D" uid="uid://dj1yluw0baxa0" path="res://assets/sprites/animation/wolfAnimation/wolfGray001Walking.png" id="4_jgsyt"]
 [ext_resource type="Script" uid="uid://bebbiqbxsmp3h" path="res://components/hitbox_component.gd" id="4_l24s3"]
-[ext_resource type="AudioStream" uid="uid://cfsjv1kdc3cet" path="res://assets/sound/Alpha_wolf_meme.mp3" id="6_nfqgw"]
 [ext_resource type="PackedScene" uid="uid://80xd1laqjcwm" path="res://components/Vision_Component.tscn" id="7_nfqgw"]
+[ext_resource type="AudioStream" uid="uid://dmhq8mh82y2wb" path="res://assets/sound/Wolf_death.ogg" id="8_q1uxp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xyt11"]
 atlas = ExtResource("2_q1uxp")
@@ -230,7 +230,7 @@ position = Vector2(1.2350006, 1.435)
 shape = SubResource("RectangleShape2D_gjwaw")
 
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=1288342708]
-stream = ExtResource("6_nfqgw")
+stream = ExtResource("8_q1uxp")
 pitch_scale = 1.6
 
 [node name="Edge_Detection" type="RayCast2D" parent="." unique_id=862023209]
