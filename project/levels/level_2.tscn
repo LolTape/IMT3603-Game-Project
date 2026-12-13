@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ba0gop8bb2388" path="res://basicPlatform.tscn" id="6_wcjpl"]
 [ext_resource type="Texture2D" uid="uid://ctqng0wvj0iny" path="res://assets/tilesets/tileset_grass.png" id="7_5orea"]
 [ext_resource type="PackedScene" uid="uid://cf6rw1eahahg1" path="res://entities/enemies/Bird.tscn" id="8_vm7no"]
-[ext_resource type="PackedScene" path="res://hazards/spikes.tscn" id="9_hbb88"]
+[ext_resource type="PackedScene" uid="uid://bqfd4f5t8i8sy" path="res://scenes/Spike.tscn" id="9_hbb88"]
 [ext_resource type="PackedScene" uid="uid://ci7t6dj8htjot" path="res://entities/enemies/Wolf.tscn" id="10_wcjpl"]
 [ext_resource type="PackedScene" uid="uid://bjflk3ifhf86x" path="res://scenes/coin.tscn" id="11_5orea"]
 

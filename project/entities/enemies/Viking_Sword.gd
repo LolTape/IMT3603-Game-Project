@@ -20,6 +20,7 @@ var player: CharacterBody2D
 
 
 func _ready() -> void:
+	health.died.connect(_on_died)
 	player = get_tree().get_first_node_in_group("player")
 	health.max_health = max_health
 	health.current_health = max_health

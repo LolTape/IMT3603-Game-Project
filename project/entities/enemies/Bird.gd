@@ -23,7 +23,7 @@ extends CharacterBody2D
 
 # Gets health and is needed for death behaviour.
 @onready var health: HealthComponent = $HealthComponent
-
+@onready var state: StateComponent = $StateComponent
 @onready var hitBox: HitboxComponent = $HitboxComponent
 
 # Gets vision 
@@ -92,6 +92,7 @@ func _on_animation_finished() -> void:
 		attacking = false
 
 func _ready() -> void:
+	health.died.connect(_on_died)
 	$PatrolTimer.start()
 	player = get_tree().get_first_node_in_group("player")
 	health.max_health = max_health
@@ -164,7 +165,10 @@ func _physics_process(delta: float) -> void:
 ## Stops the entity physics processing and removes the player
 ## from the scene when their health reaches zero.
 func _on_died() -> void:
+	state.set_state(StateComponent.State.DEAD, INT64_MAX)
 	set_physics_process(false)
+	hitBox.monitoring = false
+	hide()
 	animation.stop()
 	death_sound.play()
 	await death_sound.finished

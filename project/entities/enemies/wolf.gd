@@ -19,8 +19,9 @@ extends CharacterBody2D
 
 # Gets health and is needed for death behaviour.
 @onready var health: HealthComponent = $HealthComponent
-
+@onready var state: StateComponent = $StateComponent
 @onready var biteHitBox: HitboxComponent = $HitboxComponent
+@onready var wolfHitBox: HitboxComponent = $HitboxComponent2
 
 # Gets vision 
 @onready var vision: Node2D = $VisionComponent
@@ -55,6 +56,7 @@ const attackTime = 0.5
 
 
 func _ready() -> void:
+	health.died.connect(_on_died)
 	player = get_tree().get_first_node_in_group("player")
 	health.max_health = max_health
 	health.current_health = max_health
@@ -184,7 +186,11 @@ func _in_attack_range():
 ## Stops the entity physics processing and removes the player
 ## from the scene when their health reaches zero.
 func _on_died() -> void:
+	state.set_state(StateComponent.State.DEAD, INT64_MAX)
 	set_physics_process(false)
+	biteHitBox.monitoring = false
+	wolfHitBox.monitoring = false
+	hide()
 	death_sound.play()
 	await death_sound.finished
 	queue_free()

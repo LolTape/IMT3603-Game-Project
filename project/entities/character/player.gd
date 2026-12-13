@@ -38,9 +38,13 @@ extends CharacterBody2D
 
 @export var lunge_speed: float = 800.0
 @export var lunge_duration: float = 0.25
+var facingDirection: int = 1
 
 
 @export var sprite : AnimatedSprite2D
+
+@export var coyote_time = 0.1
+var coyote_timer = 0.0
 
 
 @onready var powers: Node = $PowerupComponent/Powers
@@ -66,6 +70,7 @@ func _ready() -> void:
 	health.state = state
 	health.died.connect(_on_died)
 	hitbox1.monitoring = false
+	hitbox2.monitoring = false
 	$HurtboxComponent.apply_knockback.connect(_knockback)
 
 
@@ -79,13 +84,27 @@ func _process(delta: float) -> void:
 		attack2()
 	dash_cd = max(dash_cd - delta, 0.0)
 	if input_h_dir != 0:
-		sprite.flip_h = input_h_dir != 1
+		var new_direction = int(sign(input_h_dir))
+
+		if new_direction != facingDirection:
+			facingDirection = new_direction
+			sprite.flip_h = facingDirection == -1
+			update_hitbox_direction()
 	if test_powerup:
 		_test_powerup()
 
+
+func update_hitbox_direction() -> void:
+	var direction = facingDirection
+
+	hitbox1.scale.x = abs(hitbox1.scale.x) * direction
+	hitbox2.scale.x = abs(hitbox2.scale.x) * direction
+
 func jump():
-	if is_on_floor():
+	if coyote_timer > 0.0:
 		velocity.y += jump_velocity
+
+var dash_direction: Callable = func(): return Vector2(input_h_dir, 0)
 
 func dash(dash_dir: Vector2) -> void: 
 	if !state.can_dash() || dash_cd: # if still on cooldown, don't dash
@@ -98,8 +117,10 @@ func dash(dash_dir: Vector2) -> void:
 	
 func gravity() -> float:
 	var base_gravity = jump_gravity if velocity.y < 0.0 else fall_gravity
-	if !Input.is_action_pressed("jump"): # if jump is release, fall faster
+
+	if !Input.is_action_pressed("jump"):
 		return 2 * base_gravity
+
 	return base_gravity
 
 var is_attacking: bool = false
@@ -139,15 +160,22 @@ func attack2() -> void:
 	is_attacking = false
 
 
+func get_coyote_time(delta: float) -> void:
+	if is_on_floor():
+		coyote_timer = coyote_time
+	else:
+		coyote_timer -= delta
+
 func _physics_process(delta: float):
 	input_h_dir = Input.get_axis("left", "right")
+
+	get_coyote_time(delta)
 
 	if Input.is_action_just_pressed("jump"):
 		jump()
 
 	if Input.is_action_just_pressed("dash"):
-		dash(Vector2(input_h_dir, 0))
-
+		dash(dash_direction.call())
 
 	var target_velocity = input_h_dir * speed
 	var acceleration = (speed * delta) / time_to_top_speed 
@@ -161,8 +189,8 @@ func _physics_process(delta: float):
 # Animation for the player
 func update_animation():
 	if not is_on_floor():
-		if sprite.animation != "jump":
-			sprite.animation = "jump"
+		if sprite.animation != "jumpWithBasicSword":
+			sprite.animation = "jumpWithBasicSword"
 		sprite.pause()
 		
 		# pause sprite so jump animation is correct by time in air
@@ -174,10 +202,12 @@ func update_animation():
 			sprite.frame = 4
 		else:
 			sprite.frame = 5
+	elif is_attacking:
+		sprite.play("basicAttack")
 	elif velocity.x != 0:
-		sprite.play("walking")
+		sprite.play("walkingWithBasicSword")
 	else:
-		sprite.play("idle")
+		sprite.play("idleWithBasicSword")
 	
 ## Stops the player's physics processing and removes the player
 ## from the scene when their health reaches zero.

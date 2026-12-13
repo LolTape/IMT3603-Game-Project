@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cwcu70lkm7he8"]
 
-[ext_resource type="Script" uid="uid://c2auqhiu5hsox" path="res://settings.gd" id="1_3j6r5"]
+[ext_resource type="Script" uid="uid://c2auqhiu5hsox" path="res://ui/settings.gd" id="1_3j6r5"]
 [ext_resource type="Texture2D" uid="uid://8vv0df534oyc" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 5.png" id="2_3lj6o"]
 [ext_resource type="Texture2D" uid="uid://cnduvf73id1ci" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 4.png" id="3_6mhpt"]
 [ext_resource type="Texture2D" uid="uid://b4vhw6pkn7vek" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 3.png" id="4_ohexs"]
@@ -8,7 +8,24 @@
 [ext_resource type="Texture2D" uid="uid://eavuqjy13m7f" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 1.png" id="6_82xqq"]
 [ext_resource type="FontFile" uid="uid://cjc8574gq2vnm" path="res://assets/font/Metamorphous-Regular.ttf" id="7_y43lv"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.8039216)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.57700837, 0.5770084, 0.5770081, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="SettingsScreen" type="Control" unique_id=1323098203]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -103,8 +120,27 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7882353)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("7_y43lv")
 theme_override_font_sizes/font_size = 30
-text = "Settings"
+text = "Controls"
 horizontal_alignment = 1
+
+[node name="KeyPanel" type="PanelContainer" parent="VBoxContainer" unique_id=1292814708]
+custom_minimum_size = Vector2(250, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="KeyScroll" type="ScrollContainer" parent="VBoxContainer/KeyPanel" unique_id=2097527501]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/KeyPanel/KeyScroll" unique_id=764805196]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 20
+
+[node name="KeyList" type="VBoxContainer" parent="VBoxContainer/KeyPanel/KeyScroll/MarginContainer" unique_id=1333569777]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Buttons" type="VBoxContainer" parent="VBoxContainer" unique_id=637366851]
 custom_minimum_size = Vector2(80, 80)
