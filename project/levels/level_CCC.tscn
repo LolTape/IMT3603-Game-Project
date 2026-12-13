@@ -478,7 +478,7 @@ attack_damage = 1000.0
 position = Vector2(3400, -429)
 
 [node name="Spike6" parent="." unique_id=890174468 instance=ExtResource("9_ke1nf")]
-position = Vector2(3761, -651)
+position = Vector2(3608, -717)
 
 [node name="Wolf9" parent="." unique_id=11145075 instance=ExtResource("10_p32dc")]
 position = Vector2(3175, -880)
