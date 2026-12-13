@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bga85syodlrt2" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 2.png" id="4_vm7no"]
 [ext_resource type="Texture2D" uid="uid://eavuqjy13m7f" path="res://assets/backgrounds/Normal BG/GandalfHardcore Background layers_layer 1.png" id="5_hbb88"]
 [ext_resource type="Texture2D" uid="uid://ctqng0wvj0iny" path="res://assets/tilesets/tileset_grass.png" id="7_5orea"]
-[ext_resource type="PackedScene" uid="uid://c5pkupe0tq0cs" path="res://entities/enemies/Wolf.tscn" id="8_wolf"]
+[ext_resource type="PackedScene" uid="uid://ci7t6dj8htjot" path="res://entities/enemies/Wolf.tscn" id="8_wolf"]
 [ext_resource type="PackedScene" uid="uid://cf6rw1eahahg1" path="res://entities/enemies/Bird.tscn" id="9_bird"]
 [ext_resource type="Texture2D" uid="uid://cpnoy4p10pm7c" path="res://assets/sprites/door.png" id="10_door"]
 [ext_resource type="PackedScene" path="res://hazards/spikes_roof.tscn" id="11_spikes"]
@@ -256,210 +256,279 @@ texture = ExtResource("5_hbb88")
 
 [node name="Spikes1" parent="Hazards" unique_id=600110867 instance=ExtResource("11_spikes")]
 position = Vector2(272, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes2" parent="Hazards" unique_id=600118786 instance=ExtResource("11_spikes")]
 position = Vector2(304, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes3" parent="Hazards" unique_id=600126705 instance=ExtResource("11_spikes")]
 position = Vector2(336, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes4" parent="Hazards" unique_id=600134624 instance=ExtResource("11_spikes")]
 position = Vector2(560, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes5" parent="Hazards" unique_id=600142543 instance=ExtResource("11_spikes")]
 position = Vector2(592, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes6" parent="Hazards" unique_id=600150462 instance=ExtResource("11_spikes")]
 position = Vector2(624, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes7" parent="Hazards" unique_id=600158381 instance=ExtResource("11_spikes")]
 position = Vector2(656, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes8" parent="Hazards" unique_id=600166300 instance=ExtResource("11_spikes")]
 position = Vector2(944, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes9" parent="Hazards" unique_id=600174219 instance=ExtResource("11_spikes")]
 position = Vector2(976, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes10" parent="Hazards" unique_id=600182138 instance=ExtResource("11_spikes")]
 position = Vector2(1008, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes11" parent="Hazards" unique_id=600190057 instance=ExtResource("11_spikes")]
 position = Vector2(1040, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes12" parent="Hazards" unique_id=600197976 instance=ExtResource("11_spikes")]
 position = Vector2(1072, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes13" parent="Hazards" unique_id=600205895 instance=ExtResource("11_spikes")]
 position = Vector2(1520, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes14" parent="Hazards" unique_id=600213814 instance=ExtResource("11_spikes")]
 position = Vector2(1552, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes15" parent="Hazards" unique_id=600221733 instance=ExtResource("11_spikes")]
 position = Vector2(1584, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes16" parent="Hazards" unique_id=600229652 instance=ExtResource("11_spikes")]
 position = Vector2(1616, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes17" parent="Hazards" unique_id=600237571 instance=ExtResource("11_spikes")]
 position = Vector2(1648, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes18" parent="Hazards" unique_id=600245490 instance=ExtResource("11_spikes")]
 position = Vector2(1680, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes19" parent="Hazards" unique_id=600253409 instance=ExtResource("11_spikes")]
 position = Vector2(1712, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes20" parent="Hazards" unique_id=600261328 instance=ExtResource("11_spikes")]
 position = Vector2(1744, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes21" parent="Hazards" unique_id=600269247 instance=ExtResource("11_spikes")]
 position = Vector2(1776, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes22" parent="Hazards" unique_id=600277166 instance=ExtResource("11_spikes")]
 position = Vector2(1808, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes23" parent="Hazards" unique_id=600285085 instance=ExtResource("11_spikes")]
 position = Vector2(1840, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes24" parent="Hazards" unique_id=600293004 instance=ExtResource("11_spikes")]
 position = Vector2(1872, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes25" parent="Hazards" unique_id=600300923 instance=ExtResource("11_spikes")]
 position = Vector2(2672, -256)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes26" parent="Hazards" unique_id=600308842 instance=ExtResource("11_spikes")]
 position = Vector2(2704, -256)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes27" parent="Hazards" unique_id=600316761 instance=ExtResource("11_spikes")]
 position = Vector2(2832, -256)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes28" parent="Hazards" unique_id=600324680 instance=ExtResource("11_spikes")]
 position = Vector2(2576, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes29" parent="Hazards" unique_id=600332599 instance=ExtResource("11_spikes")]
 position = Vector2(2608, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes30" parent="Hazards" unique_id=600340518 instance=ExtResource("11_spikes")]
 position = Vector2(2640, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes31" parent="Hazards" unique_id=600348437 instance=ExtResource("11_spikes")]
 position = Vector2(2672, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes32" parent="Hazards" unique_id=600356356 instance=ExtResource("11_spikes")]
 position = Vector2(2704, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes33" parent="Hazards" unique_id=600364275 instance=ExtResource("11_spikes")]
 position = Vector2(2736, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes34" parent="Hazards" unique_id=600372194 instance=ExtResource("11_spikes")]
 position = Vector2(2768, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes35" parent="Hazards" unique_id=600380113 instance=ExtResource("11_spikes")]
 position = Vector2(2800, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes36" parent="Hazards" unique_id=600388032 instance=ExtResource("11_spikes")]
 position = Vector2(2832, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes37" parent="Hazards" unique_id=600395951 instance=ExtResource("11_spikes")]
 position = Vector2(2864, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes38" parent="Hazards" unique_id=600403870 instance=ExtResource("11_spikes")]
 position = Vector2(2896, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes39" parent="Hazards" unique_id=600411789 instance=ExtResource("11_spikes")]
 position = Vector2(3120, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes40" parent="Hazards" unique_id=600419708 instance=ExtResource("11_spikes")]
 position = Vector2(3152, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes41" parent="Hazards" unique_id=600427627 instance=ExtResource("11_spikes")]
 position = Vector2(3184, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes42" parent="Hazards" unique_id=600435546 instance=ExtResource("11_spikes")]
 position = Vector2(3216, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes43" parent="Hazards" unique_id=600443465 instance=ExtResource("11_spikes")]
 position = Vector2(3344, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes44" parent="Hazards" unique_id=600451384 instance=ExtResource("11_spikes")]
 position = Vector2(3376, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes45" parent="Hazards" unique_id=600459303 instance=ExtResource("11_spikes")]
 position = Vector2(3408, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes46" parent="Hazards" unique_id=600467222 instance=ExtResource("11_spikes")]
 position = Vector2(3440, 0)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes47" parent="Hazards" unique_id=600475141 instance=ExtResource("11_spikes")]
 position = Vector2(3696, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes48" parent="Hazards" unique_id=600483060 instance=ExtResource("11_spikes")]
 position = Vector2(3728, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes49" parent="Hazards" unique_id=600490979 instance=ExtResource("11_spikes")]
 position = Vector2(3760, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes50" parent="Hazards" unique_id=600498898 instance=ExtResource("11_spikes")]
 position = Vector2(3792, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes51" parent="Hazards" unique_id=600506817 instance=ExtResource("11_spikes")]
 position = Vector2(3824, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes52" parent="Hazards" unique_id=600514736 instance=ExtResource("11_spikes")]
 position = Vector2(3856, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes53" parent="Hazards" unique_id=600522655 instance=ExtResource("11_spikes")]
 position = Vector2(3888, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes54" parent="Hazards" unique_id=600530574 instance=ExtResource("11_spikes")]
 position = Vector2(3920, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes55" parent="Hazards" unique_id=600538493 instance=ExtResource("11_spikes")]
 position = Vector2(3952, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes56" parent="Hazards" unique_id=600546412 instance=ExtResource("11_spikes")]
 position = Vector2(3984, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes57" parent="Hazards" unique_id=600554331 instance=ExtResource("11_spikes")]
 position = Vector2(4016, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes58" parent="Hazards" unique_id=600562250 instance=ExtResource("11_spikes")]
 position = Vector2(4048, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes59" parent="Hazards" unique_id=600570169 instance=ExtResource("11_spikes")]
 position = Vector2(4080, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="Spikes60" parent="Hazards" unique_id=600578088 instance=ExtResource("11_spikes")]
 position = Vector2(4112, -64)
+scale = Vector2(1.0134835, -2.0247219)
 
 [node name="SpikesRoof1" parent="Hazards" unique_id=600586007 instance=ExtResource("12_roof")]
 position = Vector2(1168, -160)
+scale = Vector2(1, -2.04)
 
 [node name="SpikesRoof2" parent="Hazards" unique_id=600593926 instance=ExtResource("12_roof")]
 position = Vector2(1200, -160)
+scale = Vector2(1, -2.04)
 
 [node name="SpikesRoof3" parent="Hazards" unique_id=600601845 instance=ExtResource("12_roof")]
 position = Vector2(1232, -160)
+scale = Vector2(1, -2.04)
 
 [node name="SpikesRoof4" parent="Hazards" unique_id=600609764 instance=ExtResource("12_roof")]
 position = Vector2(1264, -160)
+scale = Vector2(1, -2.04)
 
 [node name="SpikesRoof5" parent="Hazards" unique_id=600617683 instance=ExtResource("12_roof")]
 position = Vector2(1296, -160)
+scale = Vector2(1, -2.04)
 
 [node name="SpikesRoof6" parent="Hazards" unique_id=600625602 instance=ExtResource("12_roof")]
 position = Vector2(1328, -160)
+scale = Vector2(1, -2.04)
 
 [node name="SpikesRoof7" parent="Hazards" unique_id=600633521 instance=ExtResource("12_roof")]
 position = Vector2(1360, -160)
+scale = Vector2(1, -2.04)
 
 [node name="SpikesRoof8" parent="Hazards" unique_id=600641440 instance=ExtResource("12_roof")]
 position = Vector2(1392, -160)
+scale = Vector2(1, -2.04)
 
 [node name="SpikesRoof9" parent="Hazards" unique_id=600649359 instance=ExtResource("12_roof")]
 position = Vector2(1424, -160)
+scale = Vector2(1, -2.04)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=600657278]
 
