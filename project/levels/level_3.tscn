@@ -299,3 +299,4 @@ position = Vector2(2504, -606)
 [node name="Spike6" parent="." unique_id=1715931526 instance=ExtResource("9_46211")]
 position = Vector2(1332, -213)
 scale = Vector2(174.695, 55.525)
+attack_damage = 6767.0
