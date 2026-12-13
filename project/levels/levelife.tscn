@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cf6rw1eahahg1" path="res://entities/enemies/Bird.tscn" id="9_bird"]
 [ext_resource type="Texture2D" uid="uid://cpnoy4p10pm7c" path="res://assets/sprites/door.png" id="10_door"]
 [ext_resource type="PackedScene" path="res://hazards/spikes_roof.tscn" id="11_spikes"]
+[ext_resource type="PackedScene" uid="uid://4lxdkhkxnddk" path="res://powers/powerupPickup.tscn" id="12_j1b70"]
 [ext_resource type="PackedScene" path="res://hazards/spikes.tscn" id="12_roof"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gkdic"]
@@ -557,3 +558,15 @@ shape = SubResource("RectangleShape2D_exit")
 position = Vector2(1, 6)
 scale = Vector2(0.039791677, 0.03166664)
 texture = ExtResource("10_door")
+
+[node name="PowerupPickup" parent="." unique_id=914460344 instance=ExtResource("12_j1b70")]
+position = Vector2(79, -86)
+collision_layer = 3
+collision_mask = 3
+
+[node name="Label" type="Label" parent="." unique_id=1884498109]
+offset_left = -105.0
+offset_top = -134.0
+offset_right = 252.0
+offset_bottom = -109.0
+text = "Arrow Keys to navigate and Spacebar to select"
