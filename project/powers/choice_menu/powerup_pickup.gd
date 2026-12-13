@@ -1,19 +1,6 @@
 extends Area2D
 
-@onready var pool: Array[PowerUp] = load_powerups()
-
-func load_powerups() -> Array[PowerUp]:
-	var powerups: Array[PowerUp] = []
-	var dir = DirAccess.open("res://powers/resources/powerup_description/")
-
-	if dir:
-		for file in dir.get_files():
-			if file.ends_with(".tres"):
-				var powerup = load("res://powers/resources/powerup_description/" + file) as PowerUp
-				if powerup:
-					powerups.append(powerup)
-
-	return powerups
+@export var pool: Array[PowerUp] # drag your .tres resources in here
 @onready var ui = $PowerupChoiceUI
 var player_in_range: Player
 
