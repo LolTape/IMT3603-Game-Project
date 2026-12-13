@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://blnlq6q163js2" path="res://hazards/spikes.gd" id="1_spk"]
+[ext_resource type="Texture2D" uid="uid://d2tr4upr3quof" path="res://assets/sprites/items/placeables/Spikes001.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://bebbiqbxsmp3h" path="res://components/hitbox_component.gd" id="3_hit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spk"]
+size = Vector2(26, 12)
+
+[node name="Spikes" type="Node2D"]
+script = ExtResource("1_spk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -16)
+texture = ExtResource("2_tex")
+
+[node name="HitboxComponent" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("3_hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_spk")
