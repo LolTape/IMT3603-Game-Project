@@ -118,6 +118,10 @@ We had meetings every monday at 14:00 where we discussed our progress on the tas
 ### File structure
 For the file structure our actual Godot project lives in the ```project/``` folder. Our ```README.md``` and ```GDD.md``` are in the root of the IMT3603-Game-Project folder. 
 
+We have grouped files by what they actually do in the game, so everything for one specific feature is kept close together. We have done this to improve the readability and the making it easier to find what you are looking for. Working under a specific folder for one feature makes it easier to find what you need and minimizing your work affecting unrealted files.
+
+This seperation of files makes it easier to add new content by following the same pattern. Meaning adding a new level goes in the level folder where you can also see how the other levels are done. A file stucture like this makes it easier to work as a team as well. It gives clearity on where files should be and might reduce complicated merge conflicts.
+
 #### Folders
 | Folder | Purpose |
 |---|---|
