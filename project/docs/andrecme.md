@@ -4,8 +4,8 @@
 
 | Part | Percent | link |
 |----|----|----|
-|Gameplay video (group) | 5 | [link]() |
-|Development process (group) | 20 | [link]() |
+|Gameplay video (group) | 5 | [Gameprog.md Gameplay Video](gameprog.md#gameplay-video) |
+|Development process (group) | 20 | [Gameprog.md](gameprog.md) |
 |Good Code  (individual) | 20 | [andrecme.md Good Code](#good-code) |
 |Bad Code  (individual) | 20 | [andrecme.md Bad Code](#bad-code) |
 |Reflection (individual) | 20 | [andrecme.md Reflection](#reflection) |
