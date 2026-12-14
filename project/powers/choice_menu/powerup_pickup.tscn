@@ -8,7 +8,6 @@
 
 [node name="PowerupPickup" type="Area2D" unique_id=849957083]
 script = ExtResource("1_q5jao")
-pool = Array[ExtResource("2_h8eun")]([ExtResource("3_uqr1u"), ExtResource("4_ubvms"), ExtResource("5_cqqs0")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=721479201]
 

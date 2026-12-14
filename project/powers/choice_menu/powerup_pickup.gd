@@ -4,16 +4,14 @@ extends Area2D
 
 func load_powerups() -> Array[PowerUp]:
 	var powerups: Array[PowerUp] = []
-	var dir = DirAccess.open("res://powers/resources/powerup_description/")
-
-	if dir:
-		for file in dir.get_files():
-			if file.ends_with(".tres"):
-				var powerup = load("res://powers/resources/powerup_description/" + file) as PowerUp
-				if powerup:
-					powerups.append(powerup)
-
+	var folder := "res://powers/resources/powerup_description/"
+	for file in ResourceLoader.list_directory(folder):
+		if file.ends_with(".tres"):
+			var powerup := load(folder + file) as PowerUp
+			if powerup:
+				powerups.append(powerup)
 	return powerups
+
 @onready var ui = $PowerupChoiceUI
 var player_in_range: Player
 
@@ -26,6 +24,9 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player_in_range and event.is_action_pressed("interact"):
+		if pool.is_empty():
+			push_warning("PowerupPickup: no powerups loaded")
+			return
 		var options := pool.duplicate()
 		options.shuffle()
 		ui.show_choices(options.slice(0, 3))
