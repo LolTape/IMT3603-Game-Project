@@ -2,9 +2,7 @@ extends PowerupComponent
 
 var has_healed: bool = false
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	super._ready()
+func init_power() -> void:
 	Signals.on_hit.connect(_on_attack_1_hit)
 	Signals.hit_exit.connect(_on_attack_1_exit)
 	
