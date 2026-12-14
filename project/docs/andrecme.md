@@ -1,5 +1,16 @@
 # Individual Component
 
+## Rubric
+
+| Part | Percent |
+|----|----|----|----|
+|Gameplay video (group) | 5 |
+|Development process (group) | 20 |
+|Good Code  (individual) | 20 |
+|Bad Code  (individual) | 20 |
+|Reflection (individual) | 20 |
+|Code video (individual) | 15 |
+
 ## Good Code
 
 ### Power-up System - Claim: Most, basically All
