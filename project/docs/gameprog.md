@@ -14,7 +14,6 @@
 [Youtube link](https://youtube.com/insert-youtube-link)
 
 ## Group discussion on development process
-Insert big yap session
 
 ### Development process 
 
