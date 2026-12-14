@@ -3,7 +3,7 @@
 - [Student names](#student-names)
 - [Repository](#repository)
 - [Gameplay video](#gameplay-video)
-- [Group discussion development process](#group-discussion-on-development-process)
+- [Group discussion](#group-discussion)
   - [Development process](#development-process)
   - [Strengths and weaknesses of Godot](#strengths-and-weaknesses-of-godot)
   - [Roles](#roles)
@@ -25,7 +25,7 @@
 ## Gameplay video
 [Youtube link](https://www.youtube.com/watch?v=Q5bP1XEftVU)
 
-## Group discussion on development process
+## Group discussion
 
 ### Development process 
 
@@ -64,6 +64,14 @@ Automated checks to maintain code and commit quality and consistency.
 - Branch creating (From backlog Issue or general theme like "wolf-enemy")
 - One or multiple issues per branch
 - Make Development default branch so that any branches made have Development as the default instead of Main
+
+#### Group discipline and work ethic
+
+Throughout the project, maintaining a good work ethic and discipline was important for keeping development moving forward. Having weekly meetings and one-week sprints helped us stay organized, maintain a steady development pace and keep track of our progress. Dividing tasks and assigning issues also helped ensure that everyone had responsibilities and something to work towards. The issue board made it easier to see what needed to be done, what was currently being worked on and what had been completed.
+
+We also learned the importance of regular communication and following through on the tasks we had agreed to complete. Weekly meetings gave us an opportunity to discuss progress, address problems and make sure everyone was on the same page. When meetings were missed, it became harder to keep everyone updated and make decisions together, which could slow down development. Although everyone had different schedules and other courses to focus on, it was important to make time for the project and keep contributing throughout the semester. There were also times when tasks took longer than expected or development did not go exactly as planned, requiring us to adjust our priorities and expectations.
+
+Overall, the project showed us that good group work requires more than just dividing tasks between members. It also requires accountability, consistency and discipline from everyone involved. Making steady progress and taking responsibility for assigned work helped us work towards our common goal and complete the project.
 
 
 ### Strengths and weaknesses of Godot
@@ -192,11 +200,3 @@ feat: add hat wobble
 ```
 
 This has made it easy to understand between members what others have made/done with their code. This has been especially helpful when reviewing Pull Requests.
-
-#### Group discipline and work ethic
-
-Throughout the project, maintaining a good work ethic and discipline was important for keeping development moving forward. Having weekly meetings and one-week sprints helped us stay organized, maintain a steady development pace and keep track of our progress. Dividing tasks and assigning issues also helped ensure that everyone had responsibilities and something to work towards. The issue board made it easier to see what needed to be done, what was currently being worked on and what had been completed.
-
-We also learned the importance of regular communication and following through on the tasks we had agreed to complete. Weekly meetings gave us an opportunity to discuss progress, address problems and make sure everyone was on the same page. When meetings were missed, it became harder to keep everyone updated and make decisions together, which could slow down development. Although everyone had different schedules and other courses to focus on, it was important to make time for the project and keep contributing throughout the semester. There were also times when tasks took longer than expected or development did not go exactly as planned, requiring us to adjust our priorities and expectations.
-
-Overall, the project showed us that good group work requires more than just dividing tasks between members. It also requires accountability, consistency and discipline from everyone involved. Making steady progress and taking responsibility for assigned work helped us work towards our common goal and complete the project.
