@@ -65,6 +65,19 @@ I have used two signals and a `has_healed` variable to ensure it only heals once
 ## Reflection
 
 
+What I learned:
+
+I learned the most through making the powerup system. While making it I looked into Godot specifics like Resource files (tip from friend with experience), Packed Scenes, Signals, autoloads (Teacher assistant), and how nodes and scenes interact with eachother. What took me the longest to understand of all was how nodes and scenes interact and work together. While making the system i learned how to keep systems independent. Using signals and injecting a callable are very easy to understand ways to reduce coupling and works great in a group project where everyone is focusing on their own thing. 
+
+Things I would do differently:
+
+When i was looking back at the camera_2d.gd commits, it was very annoying to go through the history. I was working out how the camera should be designed while commiting, so there are a lot of refactors/fixes and a revert. In the future i will plan more before committing changes i will change/remove later on anyway.
+
+Early on, I made some code together with Lucas, a member of the group. This was great to get in some early functionality like movement, but as we had no "code together" program, Lucas was the one actually coding. We sat beside each other and talked about the code and reviewed and found bugs together, but the actually hands on experience Lucas got through it, I didn't get. So after this, when I started coding on my own, I was further behind on understanding how Godot and how our project looked than the others. If I could redo this i would try to have something of my own to focus on, and also work together with someone else. This would let me get more hands on experience with Godot and give me a better understanding early on. But i wouldn't not work together with someone, as coding together with someone else is very effective in the way that others see holes in your code much faster than you do. I could easily say "x isn't going to work because of y" to Lucas and vice versa. 
+
+
+
+
 
 
 ## Code Video
