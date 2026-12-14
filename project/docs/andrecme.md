@@ -3,18 +3,18 @@
 ## Good Code
 
 ### Power-up System
-The full finished power-up system system is explained in the (code video)[#code-video].
+The full finished power-up system system is explained in the [code video](#code-video).
 
 #### Resources
-For the power-up system I used resources. You can see the (skeleton)[https://github.com/LolTape/IMT3603-Game-Project/commit/cce681a44d9beb8c117585663f306f184c67e7c1] here which contains the powerup_description resource format. The resource holds a Name, Description and a PackedScene. The scene extends the PowerupComponent script, meaning any new Powerup made is a subclass of the PowerupComponent. The PowerupComponent finds the Player, and runs the init_power() function which the subclasses (powerups) define themselves. Here is the commit showing how the powerups use the init_power() function: [Commit](https://github.com/LolTape/IMT3603-Game-Project/commit/2e5145ef1936549f43f358ead771769e630b59be) .
+For the power-up system I used resources. You can see the [skeleton])https://github.com/LolTape/IMT3603-Game-Project/commit/cce681a44d9beb8c117585663f306f184c67e7c1) here which contains the powerup_description resource format. The resource holds a Name, Description and a PackedScene. The scene extends the PowerupComponent script, meaning any new Powerup made is a subclass of the PowerupComponent. The PowerupComponent finds the Player, and runs the init_power() function which the subclasses (powerups) define themselves. Here is the commit showing how the powerups use the init_power() function: [Commit](https://github.com/LolTape/IMT3603-Game-Project/commit/2e5145ef1936549f43f358ead771769e630b59be) .
 
 It makes a very easy to use system where a Powerup consists of three things: A resource, a scene and a script.
 
 #### Signals
-Some of the powerups use Signals to ensure separation of concerns. The (invincibility dash)[https://github.com/LolTape/IMT3603-Game-Project/commit/aead1bafe111a775433b470f2f76da384641c6a5] for example, uses the on_dash Signal that Player emits. The player doesn't know anything about the powerup, but the powerup knows when the player dashes and sets the player's state to IFRAMES. Other powerups also use signals.
+Some of the powerups use Signals to ensure separation of concerns. The [invincibility dash](https://github.com/LolTape/IMT3603-Game-Project/commit/aead1bafe111a775433b470f2f76da384641c6a5) for example, uses the on_dash Signal that Player emits. The player doesn't know anything about the powerup, but the powerup knows when the player dashes and sets the player's state to IFRAMES. Other powerups also use signals.
 
 #### Injected behaviour using Callable
-One of the powerups, directional dash, uses the Players `dash_direction: Callable` to inject new behaviour. Seen in this (commit)[https://github.com/LolTape/IMT3603-Game-Project/commit/9ffc8b0dffb315aeebc23c24299dc2b14c98da15]. In this commit the new code replaces some old code, where the player had to keep track of the powerup with `directional_dash: Node` and also check whether it is active to decide what behaviour is correct: `dash(directional_dash.get_dash_direction() if directional_dash else Vector2(input_h_dir, 0))`.
+One of the powerups, directional dash, uses the Players `dash_direction: Callable` to inject new behaviour. Seen in this [commit](https://github.com/LolTape/IMT3603-Game-Project/commit/9ffc8b0dffb315aeebc23c24299dc2b14c98da15). In this commit the new code replaces some old code, where the player had to keep track of the powerup with `directional_dash: Node` and also check whether it is active to decide what behaviour is correct: `dash(directional_dash.get_dash_direction() if directional_dash else Vector2(input_h_dir, 0))`.
 
 ## Bad Code
 
