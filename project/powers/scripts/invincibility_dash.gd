@@ -1,7 +1,6 @@
 extends PowerupComponent
 
-func _ready() -> void:
-	super._ready()
+func init_power() -> void:
 	Signals.on_dash.connect(_on_dash)
 	
 func _exit_tree() -> void:
@@ -10,4 +9,4 @@ func _exit_tree() -> void:
 
 func _on_dash() -> void:
 	state.set_state(StateComponent.State.IFRAMES, player.dash_i_time)
-	print("DASHING! ", state.get_state())
+	print("invincibility DASHING! ", state.get_state())
