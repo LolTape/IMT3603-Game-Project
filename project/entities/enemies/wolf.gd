@@ -8,8 +8,6 @@ extends CharacterBody2D
 @export var fov_degrees: float = 90.0
 @export var vision_length: float = 250.0
 @export var AttackRange: float = 50.0
-@export var AttackTimer: float = 10.0
-@export var JumpHeigth: float = 15.0
 
 
 @onready var edge_ray: RayCast2D = $Edge_Detection

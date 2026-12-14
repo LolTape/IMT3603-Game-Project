@@ -6,15 +6,16 @@ extends CharacterBody2D
 # Vision settings
 @export var fovDegrees: float = 90.0
 @export var visionLength: float = 250.0
-@export var AttackRange: float = 50.0
-@export var AttackTimer: float = 10.0
-@export var JumpHeigth: float = 15.0
 @export var aggroMultiplier: float = 1.5
+
+# Flight settings
 @export var recoverFlightDuration: float = 2.5
 @export var turnSpeed: float = 2.0
 @export var wobbleStrength: float = 0.15
 @export var wobbleSpeed: float = 4.0
 
+# Other settings
+@export var AttackRange: float = 50.0
 
 
 @onready var aggro_range: Area2D = $Aggro_Range
