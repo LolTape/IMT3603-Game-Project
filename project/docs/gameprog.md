@@ -1,4 +1,16 @@
 # Biking Valhala
+## Table of Contents
+- [Student names](#student-names)
+- [Repository](#repository)
+- [Gameplay video](#gameplay-video)
+- [Group discussion development process](#group-discussion-on-development-process)
+  - [Development process](#development-process)
+  - [Strengths and weaknesses of Godot](#strengths-and-weaknesses-of-godot)
+  - [Roles](#roles)
+  - [Comunication](#how-you-controlled-process-and-communication-systems-during-development)
+  - [File structure](#file-structure)
+  - [Version control systems](#use-of-version-control-systems-ticket-tracking-branching-version-control)
+
 ## Student names
 - Christian Henriksen <chrhenr@stud.ntnu.no>
 - Christian Dammen <chrdamm@stud.ntnu.no>
@@ -11,14 +23,15 @@
 [Github IMT3603-Game-Project](https://github.com/LolTape/IMT3603-Game-Project)
 
 ## Gameplay video
-[Youtube link](https://youtube.com/insert-youtube-link)
+[Youtube link](https://www.youtube.com/watch?v=Q5bP1XEftVU)
 
 ## Group discussion on development process
-Insert big yap session
 
 ### Development process 
 
 #### GDD
+[GDD.md](https://github.com/LolTape/IMT3603-Game-Project/blob/Documentation/GDD.md)
+
 The GDD document proved to be very useful as an initial planning tool which is also how we used it.  In the very first meetings we went over ideas and brainstormed them to fill out the GDD as asked of us. This turned out to be very useful as it gave us a clearer vision of what we wanted to develop, where to start and who wanted to work on what. It taught us the importance of having a planning phase that included a structured vision document to help ferment our ideas into something that could stick. Without it or the ideas being written down structurally and assigning interest I would imagine a lot more chaos where the vision would be a mix of ideas and the development process being less structured as a whole.
 
 **main/dev branch:** One of the things we discussed before development was main/dev branch. We agreed to have a Development branch so that Main could be a stable and "test ready" version of our game. We agreed to only merge into Main through Development, and merge into Development through Pull Requests, which was mostly followed. We didn't set up repo rules, so at some point Main was pushed to instead of Development. This didn't cause any major issues. It did cause a merge conflict between main and development that took maximum one hour of our time to fix. At some point Development was directly pushed into. This didn't cause any issues, but it did make not reviewed and potentially not runnable code get into Development. To avoid this, we could have restricted main to make sure main never is ahead of development. This would stop anyone from merging into main by accident:
@@ -107,6 +120,10 @@ We had meetings every monday at 14:00 where we discussed our progress on the tas
 ### File structure
 For the file structure our actual Godot project lives in the ```project/``` folder. Our ```README.md``` and ```GDD.md``` are in the root of the IMT3603-Game-Project folder. 
 
+We have grouped files by what they actually do in the game, so everything for one specific feature is kept close together. We have done this to improve the readability and the making it easier to find what you are looking for. Working under a specific folder for one feature makes it easier to find what you need and minimizing your work affecting unrealted files.
+
+This seperation of files makes it easier to add new content by following the same pattern. Meaning adding a new level goes in the level folder where you can also see how the other levels are done. A file stucture like this makes it easier to work as a team as well. It gives clearity on where files should be and might reduce complicated merge conflicts.
+
 #### Folders
 | Folder | Purpose |
 |---|---|
@@ -175,3 +192,11 @@ feat: add hat wobble
 ```
 
 This has made it easy to understand between members what others have made/done with their code. This has been especially helpful when reviewing Pull Requests.
+
+#### Group discipline and work ethic
+
+Throughout the project, maintaining a good work ethic and discipline was important for keeping development moving forward. Having weekly meetings and one-week sprints helped us stay organized, maintain a steady development pace and keep track of our progress. Dividing tasks and assigning issues also helped ensure that everyone had responsibilities and something to work towards. The issue board made it easier to see what needed to be done, what was currently being worked on and what had been completed.
+
+We also learned the importance of being consistent with our work and following through on the tasks we had agreed to complete. Although everyone had different schedules and other courses to focus on, it was important to make time for the project and keep contributing throughout the semester. There were times when tasks took longer than expected or development did not go exactly as planned, which required us to adjust our priorities and expectations. Having regular meetings helped us identify these situations and discuss how to move forward.
+
+Overall, the project showed us that good group work requires more than just dividing tasks between members. It also requires accountability, consistency and discipline from everyone involved. Making steady progress and taking responsibility for assigned work helped us work towards our common goal and complete the project.
