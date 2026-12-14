@@ -11,10 +11,14 @@ For the power-up system I used resources. You can see the [skeleton])https://git
 It makes a very easy to use system where a Powerup consists of three things: A resource, a scene and a script.
 
 #### Signals
-Some of the powerups use Signals to ensure separation of concerns. The [invincibility dash](https://github.com/LolTape/IMT3603-Game-Project/commit/aead1bafe111a775433b470f2f76da384641c6a5) for example, uses the on_dash Signal that Player emits. The player doesn't know anything about the powerup, but the powerup knows when the player dashes and sets the player's state to IFRAMES. Other powerups also use signals.
+Some of the powerups use Signals to ensure separation of responsibilities. The [invincibility dash](https://github.com/LolTape/IMT3603-Game-Project/commit/aead1bafe111a775433b470f2f76da384641c6a5) for example, uses the on_dash Signal that Player emits. The player doesn't know anything about the powerup, but the powerup knows when the player dashes and sets the player's state to IFRAMES. Other powerups also use signals.
 
 #### Injected behaviour using Callable
 One of the powerups, directional dash, uses the Players `dash_direction: Callable` to inject new behaviour. Seen in this [commit](https://github.com/LolTape/IMT3603-Game-Project/commit/9ffc8b0dffb315aeebc23c24299dc2b14c98da15). In this commit the new code replaces some old code, where the player had to keep track of the powerup with `directional_dash: Node` and also check whether it is active to decide what behaviour is correct: `dash(directional_dash.get_dash_direction() if directional_dash else Vector2(input_h_dir, 0))`.
+
+The newer version using the Callable is better because it makes the Player not need to keep track of the powerup, and doesn't need to check what function to use. It just has a default function set to the Callable, and then the powerup just injects a new function. Separation of Responsibilities. 
+
+
 
 ## Bad Code
 
