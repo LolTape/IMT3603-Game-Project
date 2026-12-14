@@ -106,8 +106,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if player == null:
 		return
-	wobbleTime += delta
-	var wobble = sin(wobbleTime * wobbleSpeed) * wobbleStrength
+	wobbleTime += delta # the math and code for the wobble effect is from ai
+	var wobble = sin(wobbleTime * wobbleSpeed) * wobbleStrength # the math and code for the wobble effect is from ai
 
 	if (vision.in_vision(player, facingDirection) and not aggroed):
 		aggroed = true
