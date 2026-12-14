@@ -1,5 +1,9 @@
 # Individual Component
 
+Link to repo: https://github.com/LolTape/IMT3603-Game-Project
+Link to gameprog.md: https://github.com/LolTape/IMT3603-Game-Project/blob/main/project/docs/gameprog.md
+Link to individual component andrecme.md (this document): https://github.com/LolTape/IMT3603-Game-Project/blob/main/project/docs/andrecme.md
+
 ## Rubric
 
 | Part | Percent | link |
