@@ -46,6 +46,22 @@ The code has very confusing function names. `get_move_direction()` returns a boo
 
 In `standing_still()` I use an exact float for a bool check which is a nono: `player.velocity == Vector2(0, 0)`. Should instead use the built in function `is_zero_approx()` to make it safer.
 
+### Lifesteal powerup
+See [commit](https://github.com/LolTape/IMT3603-Game-Project/commit/34532cde0ab8f87e9399d6232f45e0b1a4ca19bd).
+
+The code uses a magic number (2.5). Should've instead made a variable like "heal_amount". 
+
+The code directly goes into the health component: 
+```gdcscript
+		health.current_health += 2.5
+		health.health_changed.emit(health.current_health)
+```
+This is because the health component doesn't have any `heal(amount)` functionality but this is something I should've added both for separation of responsibilities but also so that any future code can use it too. 
+
+I have used two signals and a `has_healed` variable to ensure it only heals once per hit, but there probably is a better way to implement this.
+
+
+
 ## Reflection
 
 
