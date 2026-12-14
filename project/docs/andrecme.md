@@ -3,7 +3,7 @@
 ## Rubric
 
 | Part | Percent |
-|----|----|----|----|
+|----|----|
 |Gameplay video (group) | 5 |
 |Development process (group) | 20 |
 |Good Code  (individual) | 20 |
