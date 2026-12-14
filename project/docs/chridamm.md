@@ -89,7 +89,7 @@ Overall, I consider these functions a good example of code because they separate
 
 The problematic [original implementation in `player.gd`](https://github.com/LolTape/IMT3603-Game-Project/commit/6a37f9fef378810203b5a60e6eae8fa6fca50bd9) was later fixed in [PR #120](https://github.com/LolTape/IMT3603-Game-Project/pull/120/changes/cdf167a974ccc6fa654e92147ac3d219ff140426).
 
-My contribution to this code: Some
+My contribution to this code: All
 
 Initially, the player's attack hitboxes did not change direction when the player turned around and moved to the left. As a result, attacks would still register on the right side of the player, regardless of which direction the player was facing. This caused the attack mechanics to behave incorrectly and made combat less intuitive.
 
