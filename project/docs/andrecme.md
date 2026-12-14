@@ -2,7 +2,7 @@
 
 ## Good Code
 
-### Power-up System
+### Power-up System - Claim: Most, basically All
 The full finished power-up system system is explained in the [code video](#code-video).
 
 #### Resources
@@ -18,10 +18,10 @@ One of the powerups, directional dash, uses the Players `dash_direction: Callabl
 
 The newer version using the Callable is better because it makes the Player not need to keep track of the powerup, and doesn't need to check what function to use. It just has a default function set to the Callable, and then the powerup just injects a new function. Separation of Responsibilities. 
 
-### Coyote timing
+### Coyote timing - Claim: All
 The coyote timing implementation uses one exported value, one timer variable, and one function which is very simple to understand and use. See [commit](https://github.com/LolTape/IMT3603-Game-Project/commit/fca9c262). It uses delta so it is frame independent meaning that 0.5 seconds is 0.5 seconds no matter what framerate. OBS! there is one bug in the code. The function Jump() uses the `coyote_timer` to check if Player is allowed to jump:	`if coyote_timer > 0.0:`, but the coyote_timer only goes does to zero through physics_process after the set time, meaning the player can double jump inside that small window. Can fix this by resetting `coyote_timer = 0.0` in the Jump() function. 
 
-### Refactor of State component (Good Code)
+### Refactor of State component (Good Code) - Claim: Some
 See [commit](https://github.com/LolTape/IMT3603-Game-Project/commit/4f6c98336d0268a1fd221e3bae47121e9d49116c) Bad things about it mentioned in [Bad Code](#refactor-of-state-component-(bad-code)).
 
 The old state component couldn't set a duration for the state, and the state could be overwritten. The STUNNED state could for example overwrite the IFRAMES state, making the player not have IFRAMES when it should have. The new version implements duration into it, and makes the state a stack, so that it can have multiple states at once.
@@ -29,7 +29,7 @@ The old state component couldn't set a duration for the state, and the state cou
 
 ## Bad Code
 
-### Refactor of State component (Bad Code)
+### Refactor of State component (Bad Code) - Claim: Some
 See [commit](https://github.com/LolTape/IMT3603-Game-Project/commit/4f6c98336d0268a1fd221e3bae47121e9d49116c) Good things about it mentioned in [Good Code](#refactor-of-state-component-(good-code)).
 
 The new version made in the commit, doesn't fully use the new stack. get_state() for example only checks the last given state, which at the time was on purpose, but what if the player for example is given IFRAMES for 2 seconds, and is then STUNNED for 1 second? During that 1 second the player would not have IFRAMES and take damage it is not supposed to. To fix this, we could change `get_state()` to something like `has_state(state)` which would check if the player has the given state and it has not expired. This would let `can_take_damage()` return the correct bool if the player has IFRAMES but another state on top of it.
@@ -37,7 +37,7 @@ The new version made in the commit, doesn't fully use the new stack. get_state()
 The state component also doesn't say when any state has expired. At some point they just do, and if external code wants to know if any state has finished, it has to check itself through the state component. A better solution could be to make the state component send out a signal when a state expires.
 
 
-### Camera script
+### Camera script - Claim: All
 See the full script here: [camera_2d.gd](https://github.com/LolTape/IMT3603-Game-Project/blob/main/project/camera_2d.gd)
 
 The code has very confusing function names. `get_move_direction()` returns a bool, but also sets the new `move_direction`. `release_camera_on_movement_or_release()` is confusing and doesn't properly tell the reader that it resets the position of the camera.
@@ -46,7 +46,7 @@ The code has very confusing function names. `get_move_direction()` returns a boo
 
 In `standing_still()` I use an exact float for a bool check which is a nono: `player.velocity == Vector2(0, 0)`. Should instead use the built in function `is_zero_approx()` to make it safer.
 
-### Lifesteal powerup
+### Lifesteal powerup - Claim: All
 See [commit](https://github.com/LolTape/IMT3603-Game-Project/commit/34532cde0ab8f87e9399d6232f45e0b1a4ca19bd).
 
 The code uses a magic number (2.5). Should've instead made a variable like "heal_amount". 
