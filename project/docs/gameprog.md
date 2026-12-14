@@ -11,7 +11,7 @@
 [Github IMT3603-Game-Project](https://github.com/LolTape/IMT3603-Game-Project)
 
 ## Gameplay video
-[Youtube link](https://youtube.com/insert-youtube-link)
+[Youtube link](https://www.youtube.com/watch?v=Q5bP1XEftVU)
 
 ## Group discussion on development process
 
