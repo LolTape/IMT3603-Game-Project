@@ -6,10 +6,10 @@
 |----|----|----|
 |Gameplay video (group) | 5 | [link]() |
 |Development process (group) | 20 | [link]() |
-|Good Code  (individual) | 20 | [link](#good-code) |
-|Bad Code  (individual) | 20 | [link](#bad-code) |
-|Reflection (individual) | 20 | [link](#reflection) |
-|Code video (individual) | 15 | [link](#code-video) |
+|Good Code  (individual) | 20 | [andrecme.md Good Code](#good-code) |
+|Bad Code  (individual) | 20 | [andrecme.md Bad Code](#bad-code) |
+|Reflection (individual) | 20 | [andrecme.md Reflection](#reflection) |
+|Code video (individual) | 15 | [andrecme.md Code Video](#code-video) |
 
 ## Good Code
 
