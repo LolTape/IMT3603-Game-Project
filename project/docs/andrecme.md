@@ -2,14 +2,14 @@
 
 ## Rubric
 
-| Part | Percent |
-|----|----|
-|Gameplay video (group) | 5 |
-|Development process (group) | 20 |
-|Good Code  (individual) | 20 |
-|Bad Code  (individual) | 20 |
-|Reflection (individual) | 20 |
-|Code video (individual) | 15 |
+| Part | Percent | link |
+|----|----|----|
+|Gameplay video (group) | 5 | [link]() |
+|Development process (group) | 20 | [link]() |
+|Good Code  (individual) | 20 | [link](#good-code) |
+|Bad Code  (individual) | 20 | [link](#bad-code) |
+|Reflection (individual) | 20 | [link](#reflection) |
+|Code video (individual) | 15 | [link](#code-video) |
 
 ## Good Code
 
