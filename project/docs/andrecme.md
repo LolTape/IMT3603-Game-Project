@@ -40,6 +40,11 @@ The state component also doesn't say when any state has expired. At some point t
 ### Camera script
 See the full script here: [camera_2d.gd](https://github.com/LolTape/IMT3603-Game-Project/blob/main/project/camera_2d.gd)
 
+The code has very confusing function names. `get_move_direction()` returns a bool, but also sets the new `move_direction`. `release_camera_on_movement_or_release()` is confusing and doesn't properly tell the reader that it resets the position of the camera.
+
+`move_camera_to_destination` uses `get_process_delta_time()` instead of passing delta as a parameter. This makes it less clear what the function depends on. And also if i want to use it in physics_process instead of process i would have to manually change it to `get_physics_process_delta_time()`. 
+
+In `standing_still()` I use an exact float for a bool check which is a nono: `player.velocity == Vector2(0, 0)`. Should instead use the built in function `is_zero_approx()` to make it safer.
 
 ## Reflection
 
