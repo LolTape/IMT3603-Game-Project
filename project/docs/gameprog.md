@@ -1,4 +1,16 @@
 # Biking Valhala
+## Table of Contents
+- [Student names](#student-names)
+- [Repository](#repository)
+- [Gameplay video](#gameplay-video)
+- [Group discussion development process](#group-discussion-on-development-process)
+  - [Development process](#development-process)
+  - [Strengths and weaknesses of Godot](#strengths-and-weaknesses-of-godot)
+  - [Roles](#roles)
+  - [Comunication](#how-you-controlled-process-and-communication-systems-during-development)
+  - [File structure](#file-structure)
+  - [Version control systems](#use-of-version-control-systems-ticket-tracking-branching-version-control)
+
 ## Student names
 - Christian Henriksen <chrhenr@stud.ntnu.no>
 - Christian Dammen <chrdamm@stud.ntnu.no>
